@@ -7,7 +7,7 @@ AI로 부업을 시작하려는 사람을 위한 **디지털 상품 스토어 �
 GitHub Pages로 배포하면 아래 주소에서 볼 수 있습니다.
 
 ```
-https://wlals130917-pixel.github.io/ai-sidehustle-market/
+https://wlals130917-pixel.github.io/AI-SIDEHUSTLE-MARKET/
 ```
 
 ## 무엇이 들어 있나
