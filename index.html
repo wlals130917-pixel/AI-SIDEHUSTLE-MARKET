@@ -204,6 +204,9 @@ a{color:inherit;text-decoration:none}
 .tagpill--best{background:var(--lime);border-color:transparent;color:var(--lime-ink);font-weight:700}
 .tagpill--new{background:var(--accent);border-color:transparent;color:var(--accent-ink);font-weight:700}
 .tagpill--demo{background:var(--mint);border-color:transparent;color:var(--lime-ink);font-weight:700}
+.tagpill--live{background:var(--mint);border-color:transparent;color:#04231A;font-weight:700;letter-spacing:.06em}
+.tagpill--right{left:auto;right:8px}
+.foot-link{display:inline-block;margin-top:3px;color:var(--accent);font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
 .pbody{display:flex;flex-direction:column;gap:3px;padding:10px 11px 12px;flex:1;min-width:0}
 .pcat{font-family:var(--mono);font-size:8.5px;letter-spacing:.05em;color:var(--muted)}
 .pname{
@@ -363,8 +366,31 @@ input[type=range]::-moz-range-thumb{
 .btn--block{display:flex;width:100%}
 .btn--small{padding:7px 11px;border-radius:9px;font-size:11.5px;background:var(--card);border:1px solid var(--line-strong);color:var(--ink-soft)}
 .btn + .btn{margin-top:8px}
-.action-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.action-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .action-row .btn + .btn{margin-top:0}
+
+/* ---------- real sale link (Latpeed) ---------- */
+.buy-cta{
+  display:flex;align-items:center;gap:12px;width:100%;
+  margin-top:14px;padding:13px 15px;border-radius:14px;
+  background:var(--mint);color:#04231A;
+  box-shadow:0 16px 26px -20px rgba(6,181,138,.95);
+  transition:transform .12s ease;
+}
+.buy-cta:active{transform:scale(.985)}
+.buy-cta .bc-txt{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.buy-cta .bc-main{font-size:14px;font-weight:700;letter-spacing:-.012em;line-height:1.32}
+.buy-cta .bc-sub{font-family:var(--mono);font-size:9px;letter-spacing:.03em;line-height:1.4;opacity:.86}
+.buy-cta .bc-go{
+  flex:0 0 30px;width:30px;height:30px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(4,35,26,.13);font-size:13px;font-weight:700;line-height:1;
+}
+.live-note{
+  display:flex;align-items:center;gap:7px;margin-top:8px;
+  font-family:var(--mono);font-size:9px;letter-spacing:.04em;color:var(--ink-soft);
+}
+.live-note i{flex:0 0 6px;width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 3px var(--mint-soft)}
 .fine{font-size:10.5px;color:var(--muted);text-align:center;line-height:1.62;margin-top:11px}
 
 /* ---------- sheet ---------- */
@@ -742,7 +768,10 @@ input[type=range]::-moz-range-thumb{
       </div>
       <div class="chips" id="chips"></div>
       <div class="grid" id="grid"></div>
-      <p class="store-foot">모든 상품과 결제는 체험용 예시예요.<br>실제 돈이 오가지는 않습니다.</p>
+      <p class="store-foot"><b id="live-foot">래피드에서 실제 판매 중</b><br>
+        1번 상품 「챗GPT·클로드 돈 버는 프롬프트 100선」<br>
+        <a class="foot-link" href="https://www.latpeed.com/products/lfRIS" target="_blank" rel="noopener noreferrer">래피드에서 보기 ↗</a><br>
+        나머지 상품과 데모 결제는 체험용이라 실제 돈이 오가지 않아요.</p>
     </section>
 
     <section id="view-seller" class="view" hidden>
@@ -917,8 +946,10 @@ var TINT = {'프롬프트 팩':'blue', 'AI 쇼츠·영상':'lime', '블로그·�
 
 var BASE = [
   {
-    id:'prompt100', name:'챗GPT·클로드 돈 버는 프롬프트 100선', price:1900,
+    id:'prompt100', name:'챗GPT·클로드 돈 버는 프롬프트 100선', price:2500,
     cat:'프롬프트 팩', art:'prompt', badge:'BEST', rate:'4.9',
+    buyUrl:'https://www.latpeed.com/products/lfRIS',
+    buyOpensAt:'2026-12-13T13:00:00+09:00',
     tagline:'그대로 붙여 넣으면 결과물이 나오는 실전 프롬프트 100개',
     desc:'부업에 바로 쓰는 프롬프트만 골라 100개로 묶었어요. 블로그 글감 뽑기, 상세페이지 문구, 쇼츠 대본, 전자책 목차, 고객 응대 답변까지 상황별로 나눠 두었고, 각 프롬프트에는 무엇을 넣고 무엇이 나오는지 한 줄 설명이 붙어 있어요. 챗GPT와 클로드 어디에 붙여도 되도록 두 모델 모두에서 돌아가게 다듬었습니다.',
     bullets:['상황별 프롬프트 100개 (글쓰기 40 · 영상 25 · 판매 20 · 자동화 15)','변수만 바꿔 쓰는 [ ] 빈칸 설계','모델별로 결과가 달라질 때 고치는 팁 12개'],
@@ -2081,6 +2112,29 @@ function productById(id){
   for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
   return null;
 }
+
+/* --------------------------------------------- real sale (래피드 Latpeed) */
+function buyOpened(p){
+  if (!p || !p.buyOpensAt) return true;
+  var t = Date.parse(p.buyOpensAt);
+  return !isFinite(t) || Date.now() >= t;
+}
+function buyStateText(p){
+  return buyOpened(p) ? '래피드에서 실제 판매 중' : '래피드에서 오늘 오후 1시부터 판매';
+}
+function buyBadgeText(p){
+  return buyOpened(p) ? '실제 판매 중' : '오늘 1시 오픈';
+}
+function buyBlock(p){
+  var open = buyOpened(p);
+  return '<a class="buy-cta" href="' + esc(p.buyUrl) + '" target="_blank" rel="noopener noreferrer">'
+    + '<span class="bc-txt">'
+    +   '<span class="bc-main">래피드에서 구매하기 · ' + won(p.price) + '</span>'
+    +   '<span class="bc-sub">' + (open ? 'LATPEED · 카드·간편결제 · 결제 즉시 다운로드' : 'LATPEED · 오늘 오후 1시부터 결제할 수 있어요') + '</span>'
+    + '</span>'
+    + '<span class="bc-go" aria-hidden="true">↗</span>'
+    + '</a>';
+}
 function tintOf(p){ return (TINT[p.cat] || 'cream'); }
 function artFor(p){ return p.custom ? ART.custom() : (ART[p.art] || ART.custom)(); }
 function filesOf(p){
@@ -2135,11 +2189,14 @@ var state = { view:'store', cat:'전체' };
 var idxMap = {};
 
 function cardHTML(p){
+  var live = !!p.buyUrl;
   var badge = p.custom ? '체험' : (p.badge || '');
   var badgeCls = p.custom ? ' tagpill--demo' : (badge === 'BEST' ? ' tagpill--best' : (badge === 'NEW' ? ' tagpill--new' : ''));
+  if (live) badgeCls += ' tagpill--right';
   var idx = p.custom ? 'MY' : (idxMap[p.id] || '');
   return '<button class="pcard" data-act="open" data-id="' + p.id + '" aria-label="' + esc(p.name) + ' 자세히 보기">'
     + '<span class="thumb t-' + tintOf(p) + '">' + artFor(p)
+    +   (live ? '<span class="tagpill tagpill--live">' + esc(buyBadgeText(p)) + '</span>' : '')
     +   (badge ? '<span class="tagpill' + badgeCls + '">' + esc(badge) + '</span>' : '')
     +   (idx ? '<span class="thumb-idx">' + esc(idx) + '</span>' : '')
     + '</span>'
@@ -2422,6 +2479,7 @@ function previewHTML(p){
 function detailHTML(p){
   var q = cartQty(p.id);
   var files = filesOf(p);
+  var live = !!p.buyUrl;
   return '<div class="sheet-head"><div class="grab"></div><div class="sheet-title-row">'
     + '<h2>PRODUCT DETAIL</h2><button class="icon-btn" data-act="close" aria-label="닫기">✕</button></div></div>'
     + '<div class="sheet-body">'
@@ -2429,8 +2487,9 @@ function detailHTML(p){
     + '<div class="detail-meta">'
     +   '<span class="pcat">' + esc(p.cat) + ' · ★ ' + esc(p.rate || '5.0') + '</span>'
     +   '<h3>' + esc(p.name) + '</h3>'
-    +   '<div class="detail-price"><b>' + fmt(p.price) + '</b>원 · 즉시 다운로드</div>'
+    +   '<div class="detail-price"><b>' + fmt(p.price) + '</b>원 · ' + (live ? '래피드 실제 판매' : '즉시 다운로드') + '</div>'
     +   '<p class="tagline">' + esc(p.tagline || '내가 직접 추가한 체험 상품이에요.') + '</p>'
+    +   (live ? '<div class="live-note"><i></i>' + esc(buyStateText(p)) + '</div>' : '')
     + '</div>'
     + '<p class="desc">' + esc(p.desc || '마켓에서 바로 팔아 볼 수 있는지 확인하려고 만든 체험 상품입니다.') + '</p>'
     + '<ul class="bullets">' + (p.bullets || ['체험용 상품', '데모 결제로 구매 가능', '샘플 파일 내려받기']).map(function(b){ return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>'
@@ -2440,12 +2499,15 @@ function detailHTML(p){
       }).join('')
     + '</div>'
     + '<button class="btn btn--ghost btn--block preview-btn" data-act="preview" data-id="' + p.id + '">포함 파일 미리보기</button>'
+    + (live ? buyBlock(p) : '')
     + '<div class="action-row">'
     +   '<button class="btn btn--ghost" data-act="add" data-id="' + p.id + '">장바구니 담기</button>'
-    +   '<button class="btn btn--primary" data-act="buy" data-id="' + p.id + '">바로 구매</button>'
+    +   '<button class="btn ' + (live ? 'btn--ghost' : 'btn--primary') + '" data-act="buy" data-id="' + p.id + '">' + (live ? '데모 결제' : '바로 구매') + '</button>'
     + '</div>'
     + (q ? '<p class="cart-state">CART · ' + q + '개 담겨 있어요</p>' : '')
-    + '<p class="fine">디지털 상품이라 배송이 없어요. 결제는 체험용(데모)입니다.</p>'
+    + '<p class="fine">' + (live
+         ? '데모 결제와 미리보기 파일은 체험용이에요.<br>실제 결제와 상품 파일은 위 래피드 링크에서 이뤄집니다.'
+         : '디지털 상품이라 배송이 없어요. 결제는 체험용(데모)입니다.') + '</p>'
     + '</div>';
 }
 
@@ -2773,6 +2835,7 @@ if (document.addEventListener){
 
 /* ------------------------------------------------------------------ init */
 BASE.forEach(function(p, i){ idxMap[p.id] = '0' + (i + 1); });
+(function(){ var f = $('#live-foot'); if (f){ var lv = productById('prompt100'); if (lv && lv.buyUrl) f.textContent = buyStateText(lv); } })();
 renderStore();
 renderSeller();
 loadSim();
