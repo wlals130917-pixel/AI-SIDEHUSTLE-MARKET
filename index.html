@@ -1,0 +1,2011 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>AI 부업 마켓</title>
+<style>
+:root{
+  --paper:#F3F6FB;
+  --paper-2:#FFFFFF;
+  --card:#FFFFFF;
+  --ink:#0F1B2D;
+  --ink-soft:#3D4B61;
+  --muted:#7C8AA0;
+  --line:#E3E9F2;
+  --line-strong:#CBD6E6;
+  --accent:#2F5BFF;
+  --accent-ink:#FFFFFF;
+  --accent-soft:#E5ECFF;
+  --mint:#06B58A;
+  --mint-soft:#DDF6EE;
+  --lime:#CDF75A;
+  --lime-ink:#21300B;
+  --violet:#7C5CFF;
+  --amber-soft:#FFF1D6;
+  --amber-ink:#7A5310;
+  --shadow:0 14px 30px -22px rgba(15,27,45,.5);
+  --sans:"Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --dis:"Do Hyeon", "Pretendard", sans-serif;
+  --round:"Jua", "Pretendard", sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#080D18;
+    --paper-2:#0E1626;
+    --card:#121C2E;
+    --ink:#EAF1FB;
+    --ink-soft:#B6C3D8;
+    --muted:#8394AB;
+    --line:#1F2B40;
+    --line-strong:#33425C;
+    --accent:#5B82FF;
+    --accent-ink:#061027;
+    --accent-soft:#17244A;
+    --mint:#3FE3B4;
+    --mint-soft:#0D2B25;
+    --lime:#D9FF6B;
+    --lime-ink:#1B2706;
+    --violet:#9B85FF;
+    --amber-soft:#33270F;
+    --amber-ink:#F5C878;
+    --shadow:0 16px 34px -22px rgba(0,0,0,.95);
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:14px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+  overflow-x:hidden;
+}
+body.locked{overflow:hidden}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+[hidden]{display:none !important}
+
+.app{max-width:1000px;margin:0 auto;padding:0 16px calc(28px + env(safe-area-inset-bottom))}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:30;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:calc(10px + env(safe-area-inset-top)) 0 8px;
+  background:linear-gradient(var(--paper) 74%, transparent);
+}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-mark{width:38px;height:38px;flex:0 0 38px;border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
+.brand-mark svg{display:block;width:100%;height:100%}
+.brand-name{font-family:var(--dis);font-size:19px;line-height:1.05;letter-spacing:.005em}
+.brand-sub{font-family:var(--mono);font-size:8px;letter-spacing:.2em;color:var(--muted);margin-top:4px}
+.cart-btn{
+  position:relative;width:42px;height:42px;flex:0 0 42px;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--card);border:1px solid var(--line-strong);border-radius:13px;
+  box-shadow:var(--shadow);color:var(--ink);
+}
+.cart-btn:active{transform:scale(.94)}
+.cart-badge{
+  position:absolute;top:-5px;right:-5px;min-width:19px;height:19px;padding:0 5px;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--accent);color:var(--accent-ink);
+  border-radius:999px;font-family:var(--mono);font-size:10.5px;font-weight:700;
+  border:2px solid var(--paper);
+}
+
+/* ---------- segmented tabs ---------- */
+.seg{
+  display:flex;gap:4px;padding:4px;margin:4px 0 16px;
+  background:var(--card);border:1px solid var(--line);border-radius:13px;
+  box-shadow:var(--shadow);
+}
+.seg button{
+  flex:1;min-width:0;padding:9px 8px;border:0;border-radius:9px;background:transparent;
+  font-size:13px;font-weight:700;color:var(--muted);letter-spacing:-.01em;
+  transition:background .18s ease, color .18s ease;
+}
+.seg button.on{background:var(--ink);color:var(--paper)}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  border:1px solid var(--line);border-radius:22px;
+  padding:20px 18px 16px;
+  background:var(--card);
+  background-image:radial-gradient(var(--line-strong) 1px, transparent 1px);
+  background-size:16px 16px;
+  box-shadow:var(--shadow);
+}
+.hero::after{
+  content:"";position:absolute;right:-70px;top:-90px;width:230px;height:230px;border-radius:50%;
+  background:radial-gradient(circle, rgba(47,91,255,.20), transparent 68%);
+  pointer-events:none;
+}
+.hero-kicker{
+  display:inline-flex;align-self:flex-start;align-items:center;gap:6px;
+  font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;
+  background:var(--lime);color:var(--lime-ink);
+  border-radius:6px;padding:4px 8px;
+}
+.hero-kicker i{width:5px;height:5px;border-radius:50%;background:var(--lime-ink);display:inline-block}
+.hero h2{
+  position:relative;z-index:1;
+  font-family:var(--dis);font-size:26px;line-height:1.3;letter-spacing:-.005em;font-weight:400;
+  margin-top:12px;
+}
+.hero h2 em{
+  font-style:normal;display:inline-block;
+  background:var(--lime);color:var(--lime-ink);
+  padding:0 7px 2px;border-radius:8px;line-height:1.08;
+  transform:rotate(-1.2deg);
+}
+.hero p{position:relative;z-index:1;margin-top:9px;font-size:12.5px;line-height:1.62;color:var(--ink-soft);max-width:34ch}
+.hero-stats{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.hero-stats span{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.02em;
+  background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px 9px;color:var(--ink-soft);
+}
+.hero-stats span b{color:var(--ink);font-weight:700}
+.hero-art{display:none}
+
+/* ---------- section head ---------- */
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:22px 0 10px}
+.sec-title{font-family:var(--dis);font-size:17px;font-weight:400}
+.sec-title small{font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--muted);margin-left:7px;vertical-align:2px}
+.sec-sub{font-family:var(--mono);font-size:11px;color:var(--muted)}
+
+/* ---------- chips ---------- */
+.chips{
+  display:flex;gap:7px;overflow-x:auto;padding:1px 1px 14px;min-width:0;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;padding:7px 13px;border-radius:9px;
+  border:1px solid var(--line-strong);background:var(--card);
+  color:var(--ink-soft);font-size:12.5px;font-weight:600;white-space:nowrap;
+}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+
+/* ---------- product grid ---------- */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pcard{
+  display:flex;flex-direction:column;text-align:left;padding:0;min-width:0;
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  overflow:hidden;box-shadow:var(--shadow);
+  transition:transform .14s ease, border-color .18s ease;
+}
+.pcard:active{transform:scale(.983);border-color:var(--line-strong)}
+.thumb{display:block;position:relative;aspect-ratio:4/3;background:var(--tint,#E7ECF6);overflow:hidden}
+.thumb svg{display:block;width:100%;height:100%}
+.thumb-idx{
+  position:absolute;right:7px;bottom:6px;
+  font-family:var(--mono);font-size:8px;letter-spacing:.1em;
+  color:var(--ink-soft);opacity:.5;
+}
+.tagpill{
+  position:absolute;top:8px;left:8px;z-index:1;
+  background:var(--card);border:1px solid var(--line);border-radius:6px;
+  padding:3px 6px;font-family:var(--mono);font-size:8px;letter-spacing:.1em;color:var(--ink-soft);
+}
+.tagpill--best{background:var(--lime);border-color:transparent;color:var(--lime-ink);font-weight:700}
+.tagpill--new{background:var(--accent);border-color:transparent;color:var(--accent-ink);font-weight:700}
+.tagpill--demo{background:var(--mint);border-color:transparent;color:var(--lime-ink);font-weight:700}
+.pbody{display:flex;flex-direction:column;gap:3px;padding:10px 11px 12px;flex:1;min-width:0}
+.pcat{font-family:var(--mono);font-size:8.5px;letter-spacing:.05em;color:var(--muted)}
+.pname{
+  font-size:13.5px;font-weight:700;line-height:1.36;letter-spacing:-.015em;color:var(--ink);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.72em;
+}
+.prow{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto;padding-top:5px}
+.price{font-family:var(--mono);font-size:13.5px;font-weight:700;letter-spacing:-.02em}
+.price b{font-size:14px}
+.rate{font-family:var(--mono);font-size:9.5px;color:var(--muted)}
+.store-foot{margin:18px 0 4px;font-size:11px;color:var(--muted);text-align:center;line-height:1.62}
+
+.t-blue{--tint:#E4EBFF}
+.t-lime{--tint:#EDF7CE}
+.t-mint{--tint:#DDF3EC}
+.t-violet{--tint:#EAE4FF}
+.t-cream{--tint:#E9EEF7}
+@media (prefers-color-scheme: dark){
+  .t-blue{--tint:#16213F}
+  .t-lime{--tint:#1E2A12}
+  .t-mint{--tint:#0D2A25}
+  .t-violet{--tint:#1F1B3B}
+  .t-cream{--tint:#182233}
+}
+
+/* ---------- seller console ---------- */
+.receipt{
+  position:relative;overflow:hidden;
+  background:linear-gradient(140deg,#0F1B2D,#16284A 62%,#122039);
+  color:#EFF4FF;border-radius:20px;padding:18px;
+  box-shadow:var(--shadow);
+}
+.receipt::after{
+  content:"";position:absolute;right:-40px;bottom:-70px;width:170px;height:170px;border-radius:50%;
+  border:1px solid rgba(205,247,90,.28);
+}
+.receipt-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rh-label{font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;opacity:.66}
+.rh-shop{display:flex;align-items:center;gap:5px;font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;color:#CDF75A}
+.rh-shop i{width:5px;height:5px;border-radius:50%;background:#CDF75A;box-shadow:0 0 8px #CDF75A}
+.ra-label{display:block;margin-top:16px;font-family:var(--mono);font-size:9px;letter-spacing:.14em;opacity:.6}
+.ra-value{display:flex;align-items:baseline;gap:4px;margin-top:2px}
+.ra-value b{font-family:var(--mono);font-size:34px;font-weight:700;letter-spacing:-.045em;line-height:1.14}
+.ra-value span{font-size:13px;opacity:.7}
+.receipt-grid{
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;
+  margin-top:15px;padding-top:13px;border-top:1px dashed rgba(239,244,255,.24);
+}
+.receipt-grid span{display:block;font-size:9.5px;opacity:.6}
+.receipt-grid b{font-family:var(--mono);font-size:14px;font-weight:700;letter-spacing:-.02em}
+.receipt-note{margin-top:12px;font-size:9.5px;opacity:.5;line-height:1.5;position:relative;z-index:1}
+.panel{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:16px;margin-bottom:13px;min-width:0;box-shadow:var(--shadow);
+}
+.panel-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:13px}
+.panel-head h2{font-family:var(--dis);font-size:15.5px;font-weight:400}
+.panel-sub{font-family:var(--mono);font-size:9px;letter-spacing:.03em;color:var(--muted)}
+.seller-grid{display:grid;grid-template-columns:1fr;gap:0}
+.seller-hint{padding:14px 16px}
+
+.sim-row{margin-bottom:15px}
+.sim-label{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:7px}
+.sim-label label{font-size:12px;font-weight:700;color:var(--ink-soft)}
+.sim-val{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.sim-val b{color:var(--ink);font-size:12.5px}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;width:100%;height:5px;margin:6px 0;
+  border-radius:999px;background:var(--line-strong);outline:none;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:22px;height:22px;border-radius:50%;
+  background:var(--card);border:3px solid var(--accent);box-shadow:0 2px 8px rgba(47,91,255,.35);
+}
+input[type=range]::-moz-range-thumb{
+  width:18px;height:18px;border-radius:50%;background:var(--card);
+  border:3px solid var(--accent);box-shadow:0 2px 8px rgba(47,91,255,.35);
+}
+.calc{background:var(--accent-soft);border-radius:15px;padding:15px 14px 13px;text-align:center}
+.calc-label{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--ink-soft)}
+.calc-value{display:flex;align-items:baseline;justify-content:center;gap:3px;margin-top:3px;color:var(--ink)}
+.calc-value b{font-family:var(--mono);font-size:29px;font-weight:700;letter-spacing:-.045em;line-height:1.18}
+.calc-value span{font-size:12px;color:var(--ink-soft)}
+.calc-sub{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 12px;margin-top:8px;font-size:10.5px;color:var(--ink-soft)}
+.calc-sub b{font-family:var(--mono);font-weight:700}
+.insight{margin-top:11px;font-size:11px;color:var(--muted);line-height:1.58;text-align:center}
+
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field label{font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;color:var(--muted)}
+.input{
+  width:100%;padding:11px 12px;border:1px solid var(--line-strong);border-radius:11px;
+  background:var(--paper);color:var(--ink);font:inherit;font-size:14px;
+}
+.input::placeholder{color:var(--muted);opacity:.7}
+.input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.np-form{display:flex;flex-direction:column;gap:10px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.err{margin:0;font-size:11px;color:var(--accent);min-height:0}
+.custom-list{margin-top:12px;display:flex;flex-direction:column;gap:7px}
+.custom-row{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:9px 11px;background:var(--paper);border:1px solid var(--line);border-radius:11px;
+}
+.custom-row b{display:block;font-size:12.5px;font-weight:700;line-height:1.35}
+.custom-row span{display:block;font-family:var(--mono);font-size:9.5px;color:var(--muted);margin-top:2px}
+.mini-btn{
+  flex:0 0 auto;padding:6px 10px;border-radius:8px;border:1px solid var(--line-strong);
+  background:var(--card);font-size:11px;font-weight:600;color:var(--ink-soft);
+}
+.empty-note{font-size:11.5px;color:var(--muted);line-height:1.62;text-align:center;padding:6px 4px 2px}
+.empty-note b{color:var(--ink-soft)}
+
+.bar-row{margin-bottom:12px}
+.bar-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:5px}
+.bar-name{font-size:11.5px;color:var(--ink-soft);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar-amt{font-family:var(--mono);font-size:10.5px;color:var(--muted);flex:0 0 auto}
+.bar-track{height:7px;border-radius:999px;background:var(--line);overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--mint));min-width:6px}
+
+.order{padding:11px 0;border-bottom:1px dashed var(--line)}
+.order:last-child{border-bottom:0;padding-bottom:0}
+.order:first-child{padding-top:0}
+.order-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:5px}
+.order-id{font-family:var(--mono);font-size:10px;letter-spacing:.04em;color:var(--ink-soft)}
+.order-time{font-family:var(--mono);font-size:10px;color:var(--muted)}
+.order-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:3px 0}
+.order-item span{font-size:11.5px;color:var(--ink-soft);line-height:1.4;min-width:0}
+.order-total{display:flex;justify-content:flex-end;gap:6px;margin-top:5px;font-size:11px;color:var(--muted)}
+.order-total b{font-family:var(--mono);font-size:12px;color:var(--ink)}
+
+.prompt-link{
+  display:flex;align-items:center;gap:11px;
+  margin:4px 0 14px;padding:14px;border-radius:16px;
+  border:1px dashed var(--line-strong);background:var(--card);
+}
+.prompt-link .pl-icon{
+  width:32px;height:32px;flex:0 0 32px;border-radius:9px;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--accent-soft);color:var(--accent);font-size:14px;
+}
+.prompt-link b{display:block;font-size:12.5px;font-weight:700}
+.prompt-link small{display:block;font-size:10.5px;color:var(--muted);line-height:1.45;margin-top:1px}
+.seller-foot{font-size:10.5px;color:var(--muted);text-align:center;line-height:1.62;padding:0 6px}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:13px 16px;border-radius:12px;border:1px solid transparent;
+  font-size:14px;font-weight:700;letter-spacing:-.01em;
+  transition:transform .12s ease, opacity .15s ease;background:transparent;
+}
+.btn:active{transform:scale(.98)}
+.btn--primary{background:var(--accent);color:var(--accent-ink)}
+.btn--ink{background:var(--ink);color:var(--paper)}
+.btn--ghost{background:transparent;border-color:var(--line-strong);color:var(--ink)}
+.btn--block{display:flex;width:100%}
+.btn--small{padding:7px 11px;border-radius:9px;font-size:11.5px;background:var(--card);border:1px solid var(--line-strong);color:var(--ink-soft)}
+.btn + .btn{margin-top:8px}
+.action-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.action-row .btn + .btn{margin-top:0}
+.fine{font-size:10.5px;color:var(--muted);text-align:center;line-height:1.62;margin-top:11px}
+
+/* ---------- sheet ---------- */
+.sheet-wrap{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;pointer-events:none;visibility:hidden;transition:visibility 0s linear .32s}
+.sheet-wrap.open{pointer-events:auto;visibility:visible;transition:none}
+.scrim{position:absolute;inset:0;background:rgba(8,12,22,.5);opacity:0;transition:opacity .24s ease}
+.sheet-wrap.open .scrim{opacity:1}
+.sheet{
+  position:relative;width:100%;max-width:560px;max-height:92vh;overflow-y:auto;
+  background:var(--paper);border-radius:22px 22px 0 0;
+  padding:0 0 calc(16px + env(safe-area-inset-bottom));
+  transform:translateY(102%);transition:transform .3s cubic-bezier(.22,.85,.2,1);
+  box-shadow:0 -14px 44px rgba(0,0,0,.3);overscroll-behavior:contain;
+}
+.sheet-wrap.open .sheet{transform:translateY(0)}
+.sheet-head{
+  position:sticky;top:0;z-index:2;background:var(--paper);
+  padding:8px 18px 8px;border-bottom:1px solid transparent;
+}
+.sheet-wrap.scrolled .sheet-head{border-bottom-color:var(--line)}
+.grab{width:38px;height:4px;border-radius:2px;background:var(--line-strong);margin:0 auto 8px}
+.sheet-title-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sheet-title-row h2{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.14em;color:var(--muted)}
+.icon-btn{
+  width:32px;height:32px;flex:0 0 32px;border-radius:9px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink-soft);font-size:13px;line-height:1;
+  display:flex;align-items:center;justify-content:center;
+}
+.sheet-body{padding:4px 18px 4px}
+
+.detail-art{border-radius:14px;border:1px solid var(--line);aspect-ratio:4/3;overflow:hidden;background:var(--tint,#E7ECF6)}
+.detail-meta{padding:14px 2px 0}
+.detail-meta .pcat{display:block;margin-bottom:5px;font-size:9px;letter-spacing:.1em}
+.detail-meta h3{font-family:var(--dis);font-size:21px;line-height:1.32;font-weight:400;letter-spacing:-.005em}
+.detail-price{margin-top:8px;display:flex;align-items:baseline;gap:7px;font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--muted)}
+.detail-price b{font-family:var(--mono);font-size:23px;font-weight:700;color:var(--ink);letter-spacing:-.03em}
+.tagline{margin-top:10px;font-size:12.5px;color:var(--accent);line-height:1.55;font-weight:600}
+.desc{margin-top:11px;font-size:12.5px;line-height:1.74;color:var(--ink-soft)}
+.bullets{margin-top:13px;display:flex;flex-direction:column;gap:7px}
+.bullets li{position:relative;padding-left:17px;font-size:12px;line-height:1.56;color:var(--ink-soft)}
+.bullets li::before{
+  content:"";position:absolute;left:1px;top:6px;width:8px;height:5px;
+  border-left:2px solid var(--mint);border-bottom:2px solid var(--mint);
+  transform:rotate(-45deg);
+}
+.filebox{margin-top:16px;border:1px solid var(--line);border-radius:13px;background:var(--card);overflow:hidden}
+.filebox-head{
+  padding:9px 12px;font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--muted);
+  border-bottom:1px solid var(--line);background:var(--paper);
+}
+.filerow{display:flex;align-items:center;gap:9px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.filerow:last-child{border-bottom:0}
+.ficon{
+  flex:0 0 36px;height:22px;border-radius:5px;background:var(--accent-soft);color:var(--accent);
+  font-family:var(--mono);font-size:7.5px;font-weight:700;letter-spacing:.04em;
+  display:flex;align-items:center;justify-content:center;
+}
+.fname{flex:1;min-width:0;font-size:11.5px;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ftype{flex:0 0 auto;font-family:var(--mono);font-size:9px;color:var(--muted)}
+.preview-btn{margin-top:12px}
+.cart-state{margin-top:10px;font-family:var(--mono);font-size:10px;color:var(--muted);text-align:center}
+
+/* file preview (always looks like paper) */
+.preview-paper{
+  background:#FFFFFF;color:#101A2B;border:1px solid #E1E7F1;border-radius:13px;
+  padding:14px;font-family:"Pretendard", var(--sans);
+}
+.pv-cap{font-family:"JetBrains Mono", monospace;font-size:8px;letter-spacing:.14em;color:#8B98AC;margin-bottom:10px}
+.pv-title{font-family:"Do Hyeon", "Pretendard", sans-serif;font-size:15px;margin-bottom:9px;line-height:1.3}
+.pv-sub{font-family:"JetBrains Mono", monospace;font-size:8.5px;color:#2F5BFF;letter-spacing:.06em;margin-bottom:9px}
+.pv-prompt{display:flex;gap:8px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed #E7ECF5;font-size:10px;line-height:1.5}
+.pv-prompt:last-child{border-bottom:0}
+.pv-prompt b{
+  flex:0 0 auto;font-family:"JetBrains Mono", monospace;font-size:7.5px;letter-spacing:.04em;
+  background:#E5ECFF;color:#2F5BFF;border-radius:4px;padding:2px 5px;margin-top:1px;
+}
+.pv-prompt span{min-width:0;color:#33415A}
+.pv-shots{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.pv-shot{border:1px solid #E1E7F1;border-radius:8px;overflow:hidden;background:#F7F9FD}
+.pv-shot i{
+  position:relative;display:block;aspect-ratio:9/12.4;
+  background:linear-gradient(165deg,#2F5BFF,#7C5CFF 55%,#06B58A);
+}
+.pv-shot i::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(transparent,rgba(8,13,24,.62))}
+.pv-shot.s2 i{background:linear-gradient(165deg,#0EA5B7,#2F5BFF 58%,#7C5CFF)}
+.pv-shot.s3 i{background:linear-gradient(165deg,#06B58A,#B9E85A 62%,#FFD86B)}
+.pv-shot u{
+  position:absolute;z-index:1;top:5px;left:5px;text-decoration:none;font-style:normal;
+  font-family:"JetBrains Mono", monospace;font-size:6.5px;letter-spacing:.06em;
+  color:#FFFFFF;background:rgba(8,13,24,.34);border-radius:3px;padding:1.5px 4px;
+}
+.pv-shot b{
+  position:absolute;z-index:1;left:5px;right:5px;bottom:5px;font-style:normal;
+  font-family:"JetBrains Mono", monospace;font-size:6.5px;font-weight:500;
+  letter-spacing:.05em;color:rgba(255,255,255,.94);
+}
+.pv-shot.play i::before{
+  content:"";position:absolute;z-index:1;top:50%;left:50%;
+  width:0;height:0;margin:-8px 0 0 -6px;
+  border-left:12px solid rgba(255,255,255,.95);
+  border-top:8px solid transparent;border-bottom:8px solid transparent;
+}
+.pv-article{border-left:3px solid #2F5BFF;padding-left:10px}
+.pv-h1{font-family:"Pretendard",sans-serif;font-weight:800;font-size:12px;line-height:1.42;margin-bottom:6px}
+.pv-h2{font-family:"JetBrains Mono",monospace;font-size:8px;letter-spacing:.08em;color:#2F5BFF;margin:8px 0 3px}
+.pv-li{font-size:9.5px;color:#43516A;line-height:1.55;display:flex;gap:5px}
+.pv-li i{width:3px;height:3px;border-radius:50%;background:#9AA8BE;margin-top:6px;flex:0 0 3px}
+.pv-kw{display:flex;flex-wrap:wrap;gap:4px;margin-top:9px}
+.pv-kw span{font-family:"JetBrains Mono",monospace;font-size:7px;background:#F1F4FA;color:#5B6A82;border-radius:3px;padding:2px 5px}
+.pv-track-row{display:flex;align-items:center;gap:7px;padding:6px 0;border-bottom:1px dashed #E7ECF5;font-size:9.5px}
+.pv-track-row span{flex:0 0 52px;color:#5B6A82}
+.pv-track-row b{flex:0 0 52px;text-align:right;font-family:"JetBrains Mono",monospace;font-size:9px;color:#101A2B}
+.pv-track-bar{flex:1;height:5px;border-radius:3px;background:#EDF1F8;overflow:hidden}
+.pv-track-bar i{display:block;height:100%;background:#06B58A;border-radius:3px}
+.pv-track-total{display:flex;justify-content:space-between;padding-top:8px;font-size:10px;color:#0B7A5E;font-weight:700}
+.pv-track-total b{font-family:"JetBrains Mono",monospace}
+.pv-imgs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.pv-imgs i{display:block;aspect-ratio:1/1;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(16,26,43,.07)}
+.pv-im1{background:linear-gradient(140deg,#FFD9C0,#C8B6FF 70%,#8AB6FF)}
+.pv-im2{background:linear-gradient(140deg,#D6F7E7,#9CE7C4 60%,#63C6A3)}
+.pv-im3{background:linear-gradient(140deg,#E6E9FF,#B4C2FF 60%,#7C8CFF)}
+.pv-im4{background:linear-gradient(140deg,#FFF0C9,#FFD37E 60%,#F5A65B)}
+.pv-im5{background:linear-gradient(140deg,#FFE1EC,#FFB6CE 60%,#E888AC)}
+.pv-im6{background:linear-gradient(140deg,#DDF2FF,#A9D8F5 60%,#79B4D9)}
+.pv-imcap{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.pv-imcap span{font-family:"JetBrains Mono",monospace;font-size:6.5px;color:#8B98AC;line-height:1.4;letter-spacing:.02em}
+.pv-days{display:flex;flex-direction:column;gap:6px}
+.pv-day{display:flex;gap:8px;align-items:center;font-size:10px;line-height:1.4}
+.pv-day b{
+  flex:0 0 38px;font-family:"JetBrains Mono",monospace;font-size:8px;letter-spacing:.04em;
+  background:#0F1B2D;color:#EFF4FF;border-radius:4px;padding:3px 0;text-align:center;
+}
+.pv-day span{color:#33415A;min-width:0}
+.pv-files-note{font-size:9.5px;color:#6B7A91;line-height:1.55}
+
+/* cart */
+.cart-row{display:flex;gap:11px;padding:12px 0;border-bottom:1px solid var(--line)}
+.cart-row:last-of-type{border-bottom:0}
+.mini-thumb{width:58px;height:58px;flex:0 0 58px;border-radius:10px;overflow:hidden;background:var(--tint,#E7ECF6);border:1px solid var(--line);min-width:0}
+.mini-thumb svg{display:block;width:100%;height:100%}
+.cart-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.cart-name{font-size:12px;font-weight:700;line-height:1.4}
+.cart-price{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.cart-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+.stepper{display:flex;align-items:center;gap:2px;border:1px solid var(--line-strong);border-radius:8px;overflow:hidden}
+.stepper button{width:26px;height:26px;border:0;background:var(--card);font-size:14px;line-height:1;color:var(--ink-soft)}
+.stepper span{min-width:24px;text-align:center;font-family:var(--mono);font-size:11.5px}
+.del-btn{border:0;background:transparent;font-size:10.5px;color:var(--muted);text-decoration:underline;padding:2px 0}
+.cart-total{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:14px 0 4px;margin-top:4px;border-top:1px dashed var(--line-strong)}
+.cart-total span{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;color:var(--muted)}
+.cart-total b{font-family:var(--mono);font-size:22px;font-weight:700;letter-spacing:-.03em}
+.empty{padding:30px 10px 18px;text-align:center}
+.empty h3{font-family:var(--dis);font-size:16px;font-weight:400;margin-bottom:6px}
+.empty p{font-size:11.5px;color:var(--muted);line-height:1.62;margin-bottom:16px}
+.empty svg{width:96px;height:auto;margin:0 auto 10px;display:block;opacity:.9}
+
+/* checkout */
+.notice{
+  display:flex;gap:9px;align-items:flex-start;
+  background:var(--amber-soft);color:var(--amber-ink);
+  border-radius:11px;padding:11px 12px;font-size:11px;line-height:1.58;margin:10px 0 14px;
+}
+.notice b{font-weight:700}
+.notice i{
+  flex:0 0 16px;width:16px;height:16px;border-radius:50%;background:var(--amber-ink);color:var(--amber-soft);
+  font-style:normal;font-family:var(--mono);font-size:10px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;margin-top:1px;
+}
+.mockcard{
+  position:relative;border-radius:15px;padding:15px 16px;color:#EFF4FF;
+  background:linear-gradient(120deg,#16284A,#0F1B2D 55%,#1B2F55);
+  box-shadow:0 12px 24px -16px rgba(0,0,0,.6);overflow:hidden;
+}
+.mockcard::before{
+  content:"";position:absolute;inset:0;
+  background-image:radial-gradient(rgba(205,247,90,.22) 1px, transparent 1px);
+  background-size:12px 12px;opacity:.5;
+}
+.mockcard::after{
+  content:"";position:absolute;right:-26px;top:-26px;width:104px;height:104px;border-radius:50%;
+  border:1px solid rgba(205,247,90,.28);
+}
+.mc-top{position:relative;display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:8px;letter-spacing:.14em;opacity:.85}
+.mc-num{position:relative;margin-top:20px;font-family:var(--mono);font-size:14px;letter-spacing:.16em}
+.mc-bottom{position:relative;display:flex;justify-content:space-between;align-items:baseline;margin-top:13px;font-family:var(--mono);font-size:8.5px;letter-spacing:.06em;opacity:.8}
+.summary{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.sum-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:5px 0;font-size:12px;color:var(--ink-soft)}
+.sum-row b{font-family:var(--mono);font-size:12px;color:var(--ink);font-weight:600}
+.sum-row--total{margin-top:6px;padding-top:11px;border-top:1px dashed var(--line-strong);font-size:12.5px}
+.sum-row--total b{font-size:19px;letter-spacing:-.03em}
+
+/* complete */
+.complete{text-align:center;padding-top:4px}
+.stamp{
+  width:96px;height:96px;margin:6px auto 12px;border:3px solid var(--mint);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;color:var(--mint);
+  font-family:var(--round);font-size:15px;letter-spacing:.01em;
+  transform:rotate(-8deg);animation:stampin .5s cubic-bezier(.2,1.5,.4,1) both;
+}
+@keyframes stampin{0%{transform:rotate(-8deg) scale(1.9);opacity:0}70%{opacity:1}100%{transform:rotate(-8deg) scale(1);opacity:1}}
+.complete-lead{font-size:12.5px;color:var(--ink-soft);line-height:1.66}
+.orderbox{margin-top:16px;border:1px solid var(--line);border-radius:13px;background:var(--card);padding:12px 13px;text-align:left}
+.orderbox-top{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;letter-spacing:.04em;color:var(--muted);padding-bottom:8px;border-bottom:1px dashed var(--line)}
+.orderbox-top b{font-size:9.5px;color:var(--ink-soft)}
+.orderbox-row{display:flex;justify-content:space-between;gap:8px;padding:6px 0;font-size:11.5px;color:var(--ink-soft)}
+.orderbox-row b{font-family:var(--mono);font-weight:600;color:var(--ink)}
+.orderbox-total{display:flex;justify-content:space-between;padding-top:9px;margin-top:3px;border-top:1px solid var(--line);font-size:12px}
+.orderbox-total b{font-family:var(--mono);font-size:15px;letter-spacing:-.02em}
+.downloads{margin-top:14px;text-align:left}
+.dl-head{font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;color:var(--muted);margin-bottom:7px}
+.dl-row{display:flex;align-items:center;gap:9px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--card);margin-bottom:7px}
+.dl-row .fname{font-size:11px}
+.complete .btn{margin-top:10px}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:calc(78px + env(safe-area-inset-bottom));z-index:90;
+  transform:translate(-50%,14px);opacity:0;pointer-events:none;
+  background:var(--ink);color:var(--paper);
+  padding:10px 16px;border-radius:999px;font-size:12px;font-weight:600;
+  box-shadow:0 10px 24px rgba(0,0,0,.25);max-width:80vw;text-align:center;
+  transition:transform .2s ease, opacity .2s ease;
+}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.sheet-wrap.open ~ .toast{bottom:auto;top:46%;transform:translate(-50%,-46%) scale(.96)}
+.sheet-wrap.open ~ .toast.show{transform:translate(-50%,-50%) scale(1)}
+
+@media (min-width:620px){
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .seg{max-width:420px}
+  .hero{padding:26px 236px 24px 24px;min-height:206px;display:flex;flex-direction:column;justify-content:center}
+  .hero h2{font-size:31px}
+  .hero p{max-width:38ch;font-size:13px}
+  .hero-art{display:block;position:absolute;right:14px;bottom:12px;width:208px;height:auto;pointer-events:none}
+  .chips{flex-wrap:wrap;overflow:visible}
+  .seller-grid{grid-template-columns:1fr 1fr;gap:13px;align-items:start}
+  .seller-grid .panel{margin-bottom:0}
+  .sheet-wrap{align-items:center}
+  .sheet{border-radius:22px;max-height:88vh}
+  .sheet-head{padding-top:14px}
+  .grab{display:none}
+}
+@media (min-width:760px){
+  .receipt{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:28px;align-items:end;padding:20px 22px}
+  .receipt-head{grid-column:1/-1}
+  .ra-label{grid-column:1;margin-top:18px}
+  .ra-value{grid-column:1}
+  .receipt-grid{
+    grid-column:2;grid-row:2/4;margin-top:0;padding:0 0 2px 26px;
+    border-top:0;border-left:1px dashed rgba(239,244,255,.24);
+    align-self:end;gap:22px;
+  }
+  .receipt-note{grid-column:1/-1}
+}
+@media (min-width:900px){
+  .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .ra-value b{font-size:38px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms !important;transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="12" fill="#2F5BFF"/>
+          <g fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="10.5" y="12" width="19" height="14" rx="4"/>
+            <path d="M14.5 26l-2.2 4.4 6-1.5"/>
+            <path d="M16 17.5v1M24 17.5v1"/>
+          </g>
+          <circle cx="31" cy="9" r="3.2" fill="#CDF75A"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">AI 부업 마켓</div>
+        <div class="brand-sub">NEXT AI MARKET · DEMO</div>
+      </div>
+    </div>
+    <button class="cart-btn" data-act="cart" aria-label="장바구니 열기">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 4.2h2.2l2.3 10.6a1.9 1.9 0 0 0 1.9 1.5h8.4a1.9 1.9 0 0 0 1.85-1.45L21 8.2H6.1"/>
+        <circle cx="9.6" cy="19.8" r="1.35"/>
+        <circle cx="17.8" cy="19.8" r="1.35"/>
+      </svg>
+      <span class="cart-badge" id="cartBadge" hidden>0</span>
+    </button>
+  </header>
+
+  <nav class="seg" role="tablist" aria-label="화면 전환">
+    <button class="on" role="tab" aria-selected="true" data-act="view" data-view="store">마켓</button>
+    <button role="tab" aria-selected="false" data-act="view" data-view="seller">내 마켓</button>
+  </nav>
+
+  <main>
+    <section id="view-store" class="view">
+      <div class="hero">
+        <span class="hero-kicker"><i></i>AI SIDE HUSTLE · 2026</span>
+        <h2>AI로 버는 부업,<br>오늘 <em>바로</em> 시작해요.</h2>
+        <p>프롬프트 팩부터 쇼츠 제작 킷까지 — 결제하면 바로 내려받는 AI 부업 디지털 상품 6종</p>
+        <div class="hero-stats">
+          <span>상품 <b>6</b>종</span>
+          <span><b>900</b>원부터</span>
+          <span>즉시 다운로드</span>
+          <span>노션·PDF·프롬프트</span>
+        </div>
+        <svg class="hero-art" viewBox="0 0 240 200" aria-hidden="true">
+          <defs>
+            <linearGradient id="hg1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#2F5BFF"/><stop offset="1" stop-color="#7C5CFF"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="118" cy="186" rx="72" ry="7" fill="#0F1B2D" opacity=".10"/>
+          <g transform="rotate(-5 112 104)">
+            <rect x="34" y="40" width="150" height="106" rx="11" fill="#FFFFFF" stroke="#CBD6E6" stroke-width="1.6"/>
+            <path d="M34 51a11 11 0 0 1 11-11h128a11 11 0 0 1 11 11v15H34z" fill="#0F1B2D"/>
+            <circle cx="45" cy="53" r="2.6" fill="#CDF75A"/>
+            <circle cx="54" cy="53" r="2.6" fill="#5B82FF"/>
+            <circle cx="63" cy="53" r="2.6" fill="#3D4B61"/>
+            <text x="45" y="84" font-family="JetBrains Mono" font-size="7.5" fill="#7C8AA0">PROMPT</text>
+            <rect x="45" y="89" width="86" height="5" rx="2.5" fill="#E3E9F2"/>
+            <rect x="45" y="98" width="58" height="5" rx="2.5" fill="#E3E9F2"/>
+            <rect x="45" y="112" width="52" height="14" rx="7" fill="#E5ECFF"/>
+            <text x="71" y="122" text-anchor="middle" font-family="JetBrains Mono" font-size="6.5" fill="#2F5BFF">RUN ▸</text>
+            <text x="152" y="84" text-anchor="end" font-family="JetBrains Mono" font-size="7.5" fill="#06B58A">+₩</text>
+          </g>
+          <g transform="rotate(8 196 60)">
+            <rect x="166" y="30" width="52" height="52" rx="15" fill="url(#hg1)"/>
+            <path d="M192 44l4 8 8 4-8 4-4 8-4-8-8-4 8-4z" fill="#FFFFFF"/>
+          </g>
+          <g transform="rotate(-10 60 168)">
+            <circle cx="60" cy="164" r="17" fill="#CDF75A"/>
+            <text x="60" y="169" text-anchor="middle" font-family="JetBrains Mono" font-size="13" font-weight="700" fill="#21300B">₩</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="sec-head">
+        <h2 class="sec-title">전체 상품<small>SIDE HUSTLE KITS</small></h2>
+        <span class="sec-sub" id="product-count">6종</span>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div class="grid" id="grid"></div>
+      <p class="store-foot">모든 상품과 결제는 체험용 예시예요.<br>실제 돈이 오가지는 않습니다.</p>
+    </section>
+
+    <section id="view-seller" class="view" hidden>
+      <div class="receipt">
+        <div class="receipt-head">
+          <span class="rh-label">SELLER CONSOLE · DEMO</span>
+          <span class="rh-shop"><i></i>AI 부업 마켓</span>
+        </div>
+        <span class="ra-label">누적 체험 매출</span>
+        <div class="ra-value"><b id="st-revenue">0</b><span>원</span></div>
+        <div class="receipt-grid">
+          <div><span>판매 건수</span><b id="st-count">0</b></div>
+          <div><span>팔린 상품</span><b id="st-kinds">0</b></div>
+          <div><span>평균 주문</span><b id="st-avg">0</b></div>
+        </div>
+        <p class="receipt-note">데모 결제로 쌓인 금액이에요. 실제 정산금이 아닙니다.</p>
+      </div>
+
+      <div class="seller-hint panel" id="seller-hint" style="display:none">
+        <div class="empty-note" style="text-align:left">
+          <b>아직 체험 판매가 없어요.</b><br>
+          마켓 탭에서 상품을 담고 데모 결제를 해보면 이 콘솔에 바로 쌓입니다.
+        </div>
+        <button class="btn btn--ghost btn--block" data-act="view" data-view="store" style="margin-top:11px">마켓에서 체험 구매하기</button>
+      </div>
+
+      <div class="seller-grid">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>월 예상 수익 시뮬레이터</h2>
+            <span class="panel-sub">슬라이더로 계산</span>
+          </div>
+          <div class="sim-row">
+            <div class="sim-label"><label for="sim-visitors">하루 방문자 수</label><span class="sim-val"><b id="v-visitors">500</b>명</span></div>
+            <input id="sim-visitors" type="range" min="50" max="5000" step="50" value="500">
+          </div>
+          <div class="sim-row">
+            <div class="sim-label"><label for="sim-rate">구매 전환율</label><span class="sim-val"><b id="v-rate">3</b>%</span></div>
+            <input id="sim-rate" type="range" min="0.5" max="10" step="0.5" value="3">
+          </div>
+          <div class="sim-row" style="margin-bottom:12px">
+            <div class="sim-label"><label for="sim-price">평균 상품 가격</label><span class="sim-val"><b id="v-price">2,200</b>원</span></div>
+            <input id="sim-price" type="range" min="500" max="5000" step="100" value="2200">
+          </div>
+          <div class="calc">
+            <span class="calc-label">MONTHLY ESTIMATE</span>
+            <div class="calc-value"><b id="sim-month">0</b><span>원</span></div>
+            <div class="calc-sub">
+              <span>하루 <b id="sim-day">0</b>원</span>
+              <span>월 <b id="sim-orders">0</b>건 판매</span>
+            </div>
+          </div>
+          <p class="insight" id="sim-insight"></p>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>체험 상품 추가</h2>
+            <span class="panel-sub">내 상품을 마켓에</span>
+          </div>
+          <div class="np-form">
+            <div class="field">
+              <label for="np-name">상품 이름</label>
+              <input class="input" id="np-name" type="text" maxlength="40" placeholder="예: 미드저니 썸네일 프롬프트 30선">
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="np-price">가격(원)</label>
+                <input class="input" id="np-price" type="number" inputmode="numeric" min="100" max="100000" step="100" placeholder="1900">
+              </div>
+              <div class="field">
+                <label for="np-cat">카테고리</label>
+                <select class="input" id="np-cat">
+                  <option>프롬프트 팩</option>
+                  <option>AI 쇼츠·영상</option>
+                  <option>블로그·글쓰기</option>
+                  <option>노션·자동화</option>
+                </select>
+              </div>
+            </div>
+            <p class="err" id="np-err" role="alert"></p>
+            <button class="btn btn--ink btn--block" data-act="add-product">마켓에 추가하기</button>
+          </div>
+          <div class="custom-list" id="custom-list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>상품별 체험 판매</h2>
+            <span class="panel-sub">데모 결제 기준</span>
+          </div>
+          <div id="sales-bars"></div>
+          <div class="empty-note" id="sales-empty">아직 판매 기록이 없어요.<br>데모 결제를 하면 상품별로 쌓입니다.</div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>체험 주문 내역</h2>
+            <span class="panel-sub" id="order-count"></span>
+          </div>
+          <div id="order-list"></div>
+        </section>
+      </div>
+
+      <a class="prompt-link" href="prompt:AI 부업 마켓 미니앱에 내 실제 상품을 추가하거나 디자인을 바꾸고 싶어">
+        <span class="pl-icon">✎</span>
+        <span>
+          <b>피클에게 수정 요청하기</b>
+          <small>상품·가격·디자인을 바꾸고 싶으면 눌러서 보내 주세요</small>
+        </span>
+      </a>
+      <p class="seller-foot">이 마켓은 실제로 팔기 전에 흐름을 확인하는 체험용이에요.<br>실제 판매를 시작하려면 상품 파일과 결제 수단을 따로 준비해야 합니다.</p>
+    </section>
+  </main>
+</div>
+
+<div class="sheet-wrap" id="sheetWrap" aria-hidden="true">
+  <div class="scrim" data-act="close"></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="상세 창"></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <p style="padding:24px">이 페이지는 자바스크립트가 필요해요. Pickle 앱에서 열어 주세요.</p>
+</noscript>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------------------------------------------------------------- utils */
+var $ = function(s, r){ return (r || document).querySelector(s); };
+var esc = function(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+};
+var fmt = function(n){ return Number(n || 0).toLocaleString('ko-KR'); };
+var won = function(n){ return fmt(n) + '원'; };
+var pad2 = function(n){ return (n < 10 ? '0' : '') + n; };
+var dateStr = function(ts){
+  var d = new Date(ts);
+  return (d.getMonth() + 1) + '.' + d.getDate() + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+};
+
+/* -------------------------------------------------------------- storage */
+var mem = {};
+var LS = {
+  get: function(k){
+    try { var v = localStorage.getItem(k); if (v !== null) return v; } catch(e){}
+    return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null;
+  },
+  set: function(k, v){
+    mem[k] = String(v);
+    try { localStorage.setItem(k, String(v)); } catch(e){}
+  },
+  del: function(k){
+    delete mem[k];
+    try { localStorage.removeItem(k); } catch(e){}
+  },
+  keys: function(){
+    var out = {};
+    try { for (var i = 0; i < localStorage.length; i++){ var k = localStorage.key(i); if (k) out[k] = 1; } } catch(e){}
+    Object.keys(mem).forEach(function(k){ out[k] = 1; });
+    return Object.keys(out);
+  }
+};
+
+/* ----------------------------------------------------------------- data */
+var CATS = ['전체', '프롬프트 팩', 'AI 쇼츠·영상', '블로그·글쓰기', '노션·자동화'];
+var TINT = {'프롬프트 팩':'blue', 'AI 쇼츠·영상':'lime', '블로그·글쓰기':'mint', '노션·자동화':'violet'};
+
+var BASE = [
+  {
+    id:'prompt100', name:'챗GPT·클로드 돈 버는 프롬프트 100선', price:1900,
+    cat:'프롬프트 팩', art:'prompt', badge:'BEST', rate:'4.9',
+    tagline:'그대로 붙여 넣으면 결과물이 나오는 실전 프롬프트 100개',
+    desc:'부업에 바로 쓰는 프롬프트만 골라 100개로 묶었어요. 블로그 글감 뽑기, 상세페이지 문구, 쇼츠 대본, 전자책 목차, 고객 응대 답변까지 상황별로 나눠 두었고, 각 프롬프트에는 무엇을 넣고 무엇이 나오는지 한 줄 설명이 붙어 있어요. 챗GPT와 클로드 어디에 붙여도 되도록 두 모델 모두에서 돌아가게 다듬었습니다.',
+    bullets:['상황별 프롬프트 100개 (글쓰기 40 · 영상 25 · 판매 20 · 자동화 15)','변수만 바꿔 쓰는 [ ] 빈칸 설계','모델별로 결과가 달라질 때 고치는 팁 12개'],
+    files:[
+      {n:'프롬프트 100선 (본문)', t:'PDF · 34쪽', ic:'PDF'},
+      {n:'복사용 프롬프트 모음', t:'TXT · 100개', ic:'TXT'},
+      {n:'카테고리 인덱스', t:'노션 · 복제', ic:'NOTION'}
+    ],
+    preview:'prompt',
+    sample:{ name:'AI부업마켓_프롬프트100선_샘플.txt', mime:'text/plain;charset=utf-8', body:[
+      'AI 부업 마켓 · 체험용 샘플 파일',
+      '══════════════════════════════',
+      '상품: 챗GPT·클로드 돈 버는 프롬프트 100선',
+      '가격: 1,900원',
+      '',
+      '이 파일은 미니앱 체험을 위해 만든 예시예요.',
+      '실제 상품은 프롬프트 100개 + 사용 팁 12개, 34쪽입니다.',
+      '',
+      '[01 · 블로그 글감]',
+      '"너는 3년 차 네이버 블로거야. 내가 사는 지역의 [지역명]에서',
+      ' 주말에 갈 만한 곳 5곳을 골라 줘. 각 장소마다 ①한 줄 소개',
+      ' ②주차 팁 ③사진 찍기 좋은 시간을 적고, 블로그 제목 3개도',
+      ' 뽑아 줘."',
+      '',
+      '[02 · 쇼츠 대본]',
+      '"30초 세로 영상 대본을 써 줘. 주제는 [주제]. 0~3초 훅,',
+      ' 3~20초 본문 3장면, 20~30초 마무리로 나누고 장면마다',
+      ' 화면에 띄울 자막(12자 이내)과 나레이션을 같이 적어 줘."',
+      '',
+      '[03 · 상세페이지]',
+      '"아래 상품 특징을 읽고 구매 욕구를 올리는 상세 문구를',
+      ' 써 줘. 첫 문장은 고객의 고민으로 시작하고, 마지막은',
+      ' 가격 대신 얻는 변화로 끝내 줘. 특징: [특징 붙여넣기]"',
+      '',
+      '[04 · 전자책 목차]',
+      '"왕초보가 7일 안에 [주제] 전자책을 낼 수 있게',
+      ' 하루 1장씩 7장 목차를 만들어 줘. 각 장은 ①할 일',
+      ' ②필요한 도구 ③완료 기준으로 나눠 줘."',
+      '',
+      '── 사용 팁 ─────────────────',
+      '· [ ] 안은 내 상황으로 바꿔 넣으면 결과가 확 달라져요.',
+      '· 결과가 애매하면 "다시, 더 구체적으로"보다',
+      '  "예시를 3개 들어서"가 훨씬 잘 먹혀요.',
+      '',
+      '문의: AI 부업 마켓 (체험용)'
+    ].join('\n')}
+  },
+  {
+    id:'shorts', name:'AI 쇼츠·릴스 10분 제작 올인원 킷', price:2900,
+    cat:'AI 쇼츠·영상', art:'shorts', badge:'NEW', rate:'4.8',
+    tagline:'기획부터 자막·업로드까지, 10분 안에 쇼츠 한 편',
+    desc:'AI로 쇼츠를 만드는 순서를 10분 타임라인으로 정리한 킷이에요. 주제 뽑기 → 대본 → 이미지·영상 생성 프롬프트 → 자막 → 업로드 문구까지 단계마다 뭘 누르고 뭘 붙여 넣는지 나와 있어요. 처음 30개는 정해진 포맷으로만 올려도 조회수가 붙도록 카테고리별 대본 템플릿 12개를 함께 담았습니다.',
+    bullets:['10분 제작 타임라인 (0:00 → 10:00)','카테고리별 대본 템플릿 12개','쇼츠·릴스·틱톡 업로드 문구 세트'],
+    files:[
+      {n:'10분 제작 가이드', t:'PDF · 22쪽', ic:'PDF'},
+      {n:'대본 템플릿 12개', t:'노션 · 복제', ic:'NOTION'},
+      {n:'자막 스타일 프리셋', t:'CAP · 6종', ic:'CAP'},
+      {n:'업로드 문구 세트', t:'TXT', ic:'TXT'}
+    ],
+    preview:'shorts',
+    sample:{ name:'AI부업마켓_쇼츠킷_샘플.txt', mime:'text/plain;charset=utf-8', body:[
+      'AI 부업 마켓 · 체험용 샘플 파일',
+      '══════════════════════════════',
+      '상품: AI 쇼츠·릴스 10분 제작 올인원 킷',
+      '가격: 2,900원',
+      '',
+      '이 파일은 체험용 샘플이에요. 실제 상품은 22쪽 + 템플릿 12개입니다.',
+      '',
+      '[10분 타임라인]',
+      '0:00~1:30  주제 1개 고르기 (조회수 높은 카테고리 표 참고)',
+      '1:30~3:00  대본 3장면 쓰기 (훅 / 본문 / 마무리)',
+      '3:00~6:00  장면 이미지·영상 생성 (프롬프트 6개)',
+      '6:00~8:30  자막 넣고 컷 편집 (프리셋 6종 중 하나)',
+      '8:30~10:00 제목·해시태그·썸네일 넣고 업로드',
+      '',
+      '[대본 예시 · 30초]',
+      '훅  (0~3초)  "월 30만원, AI로 버는 법 3가지"',
+      '본문 (3~22초) ①프롬프트 팔기 ②쇼츠 대행 ③전자책',
+      '마무리 (22~30초) "오늘 첫 번째부터 해보세요"',
+      '',
+      '[장면 프롬프트 예시]',
+      '"minimal 3D render, blue gradient desk setup,',
+      ' soft studio light, vertical 9:16, no text"',
+      '',
+      '[업로드 문구]',
+      '제목: AI로 월 30만원 버는 현실적인 3가지',
+      '해시태그: #AI부업  #쇼츠수익  #부업추천  #AI툴',
+      '',
+      '문의: AI 부업 마켓 (체험용)'
+    ].join('\n')}
+  },
+  {
+    id:'blog', name:'네이버 블로그 AI 수익화 가이드북', price:2500,
+    cat:'블로그·글쓰기', art:'blog', rate:'4.8',
+    tagline:'AI로 글은 빠르게, 수익은 구조로 만드는 48쪽',
+    desc:'블로그를 처음 시작해도 AI로 꾸준히 쓸 수 있게 만든 가이드북이에요. 주제 좁히기, 하루 30분 글쓰기 루틴, AI 초안을 내 말투로 고치는 3단계 교정, 조회수가 붙는 제목 공식, 그리고 광고·제휴로 연결하는 순서까지 담았어요. 그대로 따라 쓰는 프롬프트 20개와 30일 발행 캘린더가 함께 들어 있습니다.',
+    bullets:['주제 선정 → 발행 → 수익화 5단계 로드맵','AI 초안을 내 말투로 바꾸는 교정 3단계','제목 공식 12개 + 30일 발행 캘린더'],
+    files:[
+      {n:'AI 블로그 수익화 가이드', t:'PDF · 48쪽', ic:'PDF'},
+      {n:'글쓰기 프롬프트 20개', t:'TXT', ic:'TXT'},
+      {n:'30일 발행 캘린더', t:'PDF · 1쪽', ic:'PDF'}
+    ],
+    preview:'blog',
+    sample:{ name:'AI부업마켓_블로그가이드_샘플.txt', mime:'text/plain;charset=utf-8', body:[
+      'AI 부업 마켓 · 체험용 샘플 파일',
+      '══════════════════════════════',
+      '상품: 네이버 블로그 AI 수익화 가이드북',
+      '가격: 2,500원',
+      '',
+      '이 파일은 체험용 샘플이에요. 실제 상품은 48쪽입니다.',
+      '',
+      '[5단계 로드맵]',
+      '1. 주제를 하나로 좁힌다 (내가 3년은 쓸 수 있는 것)',
+      '2. 주 3회, 30분 안에 쓰는 루틴을 만든다',
+      '3. AI 초안을 내 경험으로 덧칠한다',
+      '4. 잘 된 글 3개를 다시 다듬어 상위로 올린다',
+      '5. 광고·제휴 조건을 확인하고 연결한다',
+      '',
+      '[AI 초안 교정 3단계]',
+      '① 사실 바꾸기 : AI가 지어낸 숫자·장소는 내 경험으로 교체',
+      '② 말투 바꾸기 : "~해요"체 유지, 문장 25자 이내로 자르기',
+      '③ 사진 붙이기 : 문단마다 내가 찍은 사진 1장 이상',
+      '',
+      '[제목 공식 예시]',
+      '· [지역]에서 주말에 가기 좋은 [대상] 5곳',
+      '· [기간] 동안 [방법] 해보고 달라진 점 3가지',
+      '· [대상]이 자주 하는 실수 3가지와 고치는 법',
+      '',
+      '[발행 캘린더 예시]',
+      '1주차 : 주제 확정 + 첫 글 3개',
+      '2주차 : 시리즈 2편 + 사진 보강',
+      '3주차 : 잘 된 글 다듬기 + 이웃 30명',
+      '4주차 : 수익화 조건 점검 + 다음 달 주제',
+      '',
+      '문의: AI 부업 마켓 (체험용)'
+    ].join('\n')}
+  },
+  {
+    id:'tracker', name:'AI 부업 수익·시간 트래커 노션 템플릿', price:1500,
+    cat:'노션·자동화', art:'tracker', rate:'4.9',
+    tagline:'얼마 벌었고 몇 시간 썼는지, 한 화면에서',
+    desc:'부업을 하면서 제일 많이 놓치는 건 시간이에요. 이 트래커는 작업 종류·걸린 시간·수익을 한 줄씩 기록하면 시간당 수익과 이번 달 합계를 자동으로 계산해요. 어떤 부업이 실제로 남는지, 손대지 말아야 할 일이 무엇인지 숫자로 보이게 만들어 줍니다. 노션 복제 한 번이면 바로 씁니다.',
+    bullets:['작업 1줄 기록 → 시간당 수익 자동 계산','부업별 수익·시간 비교 보드','월 목표까지 남은 금액 게이지'],
+    files:[
+      {n:'수익·시간 트래커', t:'노션 · 복제', ic:'NOTION'},
+      {n:'기록 가이드', t:'PDF · 4쪽', ic:'PDF'},
+      {n:'부업 카테고리 아이콘', t:'PNG · 16개', ic:'PNG'}
+    ],
+    preview:'tracker',
+    sample:{ name:'AI부업마켓_수익트래커_샘플.txt', mime:'text/plain;charset=utf-8', body:[
+      'AI 부업 마켓 · 체험용 샘플 파일',
+      '══════════════════════════════',
+      '상품: AI 부업 수익·시간 트래커 노션 템플릿',
+      '가격: 1,500원',
+      '',
+      '이 파일은 체험용 샘플이에요.',
+      '',
+      '[노션 데이터베이스 속성]',
+      '· 날짜        Date',
+      '· 부업        Select (프롬프트 판매 / 쇼츠 대행 / 블로그)',
+      '· 작업 내용   Text',
+      '· 걸린 시간   Number (분)',
+      '· 수익        Number (원)',
+      '· 시간당 수익 Formula (수익 ÷ 시간 × 60)',
+      '',
+      '[오늘 기록 예시]',
+      '날짜      부업          작업            시간   수익',
+      '12.12     프롬프트 판매  상품 문구 수정   40분   0원',
+      '12.12     쇼츠 대행      영상 1편 편집    90분   25,000원',
+      '12.12     블로그         글 1편 발행      50분   3,000원',
+      '',
+      '[이번 주 요약]',
+      '· 총 작업 시간  9시간 20분',
+      '· 총 수익       78,000원',
+      '· 시간당 수익   8,357원  ← 가장 높은 부업: 쇼츠 대행',
+      '',
+      '[다음 주 결정]',
+      '· 프롬프트 판매는 문구 수정에 시간이 많이 들어요.',
+      '  → 상품 설명을 미리 3개 만들어 두고 재사용하기',
+      '',
+      '문의: AI 부업 마켓 (체험용)'
+    ].join('\n')}
+  },
+  {
+    id:'imagepack', name:'AI 배경화면·굿즈 이미지 프롬프트 50선', price:900,
+    cat:'프롬프트 팩', art:'image', rate:'4.7',
+    tagline:'배경화면부터 스티커·굿즈까지, 그대로 쓰는 이미지 프롬프트',
+    desc:'이미지 생성 AI에 그대로 넣으면 쓸 만한 결과가 나오는 프롬프트 50개예요. 폰 배경화면 20개, 스티커·굿즈용 20개, 썸네일 배경 10개로 나눠 담았고, 각 프롬프트마다 스타일 키워드와 비율(9:16 / 1:1)까지 적어 두었어요. 만든 이미지를 배경화면이나 굿즈로 파는 방법도 짧게 정리했습니다.',
+    bullets:['배경화면 20 · 굿즈 20 · 썸네일 10 프롬프트','비율·스타일 키워드 포함 (9:16 / 1:1)','굿즈로 만들 때 확인할 것 체크리스트'],
+    files:[
+      {n:'이미지 프롬프트 50선', t:'PDF · 18쪽', ic:'PDF'},
+      {n:'프롬프트 모음', t:'TXT · 50개', ic:'TXT'},
+      {n:'스타일 레퍼런스', t:'PNG · 12장', ic:'PNG'}
+    ],
+    preview:'image',
+    sample:{ name:'AI부업마켓_이미지프롬프트_샘플.svg', mime:'image/svg+xml', body:'__IMAGE_SAMPLE__' }
+  },
+  {
+    id:'ebook', name:'왕초보 AI 전자책 출간 7일 로드맵 PDF', price:3500,
+    cat:'블로그·글쓰기', art:'ebook', rate:'4.8',
+    tagline:'7일 뒤, 내 이름으로 전자책 한 권이 올라가 있어요',
+    desc:'글을 한 번도 써 본 적 없어도 7일 안에 전자책을 올릴 수 있게 만든 로드맵이에요. 1일차에 팔릴 주제를 고르고, 2~4일차에 AI로 초안을 잡고 내 경험으로 고치고, 5일차에 표지와 목차를 만들고, 6~7일차에 업로드와 첫 판매 문구까지 끝냅니다. 하루에 필요한 시간은 1시간 안쪽이에요.',
+    bullets:['7일 × 하루 1시간 체크리스트','주제 검증 질문 10개 + 목차 템플릿','표지 제작 프롬프트와 업로드 문구'],
+    files:[
+      {n:'7일 출간 로드맵', t:'PDF · 28쪽', ic:'PDF'},
+      {n:'하루 1장 체크시트', t:'PDF · 7쪽', ic:'PDF'},
+      {n:'목차·표지 프롬프트', t:'TXT', ic:'TXT'}
+    ],
+    preview:'ebook',
+    sample:{ name:'AI부업마켓_전자책로드맵_샘플.txt', mime:'text/plain;charset=utf-8', body:[
+      'AI 부업 마켓 · 체험용 샘플 파일',
+      '══════════════════════════════',
+      '상품: 왕초보 AI 전자책 출간 7일 로드맵 PDF',
+      '가격: 3,500원',
+      '',
+      '이 파일은 체험용 샘플이에요. 실제 상품은 28쪽입니다.',
+      '',
+      '[7일 로드맵]',
+      'DAY 1  팔릴 주제 고르기 — 내가 남보다 조금 더 아는 것',
+      'DAY 2  목차 7장 잡기 — 한 장에 한 가지만',
+      'DAY 3  AI로 초안 쓰기 — 장당 800자',
+      'DAY 4  내 경험으로 고치기 — 숫자·사진·실패담 넣기',
+      'DAY 5  표지·제목 만들기 — 3초에 이해되는 제목',
+      'DAY 6  PDF로 묶고 가격 정하기 — 1,500~4,900원',
+      'DAY 7  업로드 + 첫 판매 문구 3개 쓰기',
+      '',
+      '[DAY 1 주제 검증 질문]',
+      '□ 이 주제로 누군가 돈을 냈다는 걸 본 적 있나?',
+      '□ 내가 직접 해보고 결과를 낸 적 있나?',
+      '□ 7장을 채울 만큼 할 말이 있나?',
+      '',
+      '[DAY 2 목차 템플릿]',
+      '1장 왜 이걸 해야 하나   2장 준비물',
+      '3장 첫 시도            4장 막혔던 지점',
+      '5장 해결 방법          6장 실제 결과',
+      '7장 오늘 바로 할 일',
+      '',
+      '[DAY 5 표지 프롬프트]',
+      '"minimal ebook cover, bold korean title space,',
+      ' deep navy and lime accent, flat vector, 1:1.4"',
+      '',
+      '문의: AI 부업 마켓 (체험용)'
+    ].join('\n')}
+  }
+];
+
+/* ------------------------------------------------------------- svg art */
+function shadowEllipse(cx, cy, rx){
+  return '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="6" fill="#0F1B2D" opacity=".10"/>';
+}
+function codeLine(x, y, w, c, h){
+  return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + (h || 5) + '" rx="2.5" fill="' + (c || '#E3E9F2') + '"/>';
+}
+
+var ART = {
+  prompt: function(){
+    return '<svg viewBox="0 0 240 180" aria-hidden="true">'
+      + '<defs><linearGradient id="ap1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F5BFF"/><stop offset="1" stop-color="#7C5CFF"/></linearGradient></defs>'
+      + shadowEllipse(118, 164, 52)
+      + '<g transform="rotate(-4 112 92)">'
+      +   '<rect x="52" y="18" width="120" height="136" rx="11" fill="#FFFFFF" stroke="#CBD6E6" stroke-width="1.5"/>'
+      +   '<path d="M52 29a11 11 0 0 1 11-11h98a11 11 0 0 1 11 11v14H52z" fill="#0F1B2D"/>'
+      +   '<circle cx="63" cy="30.5" r="2.4" fill="#CDF75A"/><circle cx="71" cy="30.5" r="2.4" fill="#5B82FF"/><circle cx="79" cy="30.5" r="2.4" fill="#3D4B61"/>'
+      +   '<text x="63" y="60" font-family="JetBrains Mono" font-size="6.5" letter-spacing=".1em" fill="#7C8AA0">PROMPT 001</text>'
+      +   codeLine(63, 66, 96, '#CBD6E6')
+      +   codeLine(63, 76, 76, '#E3E9F2')
+      +   codeLine(63, 86, 88, '#E3E9F2')
+      +   '<rect x="63" y="99" width="45" height="13" rx="6.5" fill="#E5ECFF"/>'
+      +   '<text x="85.5" y="108.4" text-anchor="middle" font-family="JetBrains Mono" font-size="6" fill="#2F5BFF">COPY</text>'
+      +   '<text x="63" y="128" font-family="JetBrains Mono" font-size="6.5" letter-spacing=".1em" fill="#7C8AA0">OUTPUT</text>'
+      +   codeLine(63, 134, 92, '#DFF6EE')
+      +   codeLine(63, 143, 66, '#DFF6EE')
+      + '</g>'
+      + '<g transform="rotate(8 191 44)">'
+      +   '<rect x="166" y="22" width="50" height="50" rx="14" fill="url(#ap1)"/>'
+      +   '<path d="M191 34l4.4 8.6 8.6 4.4-8.6 4.4-4.4 8.6-4.4-8.6-8.6-4.4 8.6-4.4z" fill="#FFFFFF"/>'
+      + '</g>'
+      + '<g transform="rotate(-11 58 154)">'
+      +   '<circle cx="58" cy="150" r="16" fill="#CDF75A"/>'
+      +   '<text x="58" y="155" text-anchor="middle" font-family="JetBrains Mono" font-size="12" font-weight="700" fill="#21300B">₩</text>'
+      + '</g>'
+      + '<text x="196" y="150" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#06B58A">100</text>'
+      + '<path d="M178 138a14 14 0 0 1 20-5" fill="none" stroke="#06B58A" stroke-width="2.4" stroke-linecap="round"/>'
+      + '</svg>';
+  },
+  shorts: function(){
+    return '<svg viewBox="0 0 240 180" aria-hidden="true">'
+      + '<defs>'
+      +   '<linearGradient id="as1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F5BFF"/><stop offset=".55" stop-color="#7C5CFF"/><stop offset="1" stop-color="#06B58A"/></linearGradient>'
+      + '</defs>'
+      + shadowEllipse(120, 168, 62)
+      + '<g transform="rotate(-7 66 96)">'
+      +   '<rect x="40" y="34" width="54" height="112" rx="10" fill="#0F1B2D"/>'
+      +   '<rect x="44" y="38" width="46" height="104" rx="7" fill="#E5ECFF"/>'
+      +   '<rect x="52" y="56" width="30" height="4" rx="2" fill="#B7C6E8"/>'
+      +   '<rect x="52" y="66" width="20" height="4" rx="2" fill="#CBD6E6"/>'
+      + '</g>'
+      + '<g transform="rotate(1 120 92)">'
+      +   '<rect x="88" y="20" width="66" height="132" rx="13" fill="#0F1B2D"/>'
+      +   '<rect x="92" y="24" width="58" height="124" rx="9" fill="url(#as1)"/>'
+      +   '<rect x="97" y="30" width="48" height="6" rx="3" fill="#FFFFFF" opacity=".28"/>'
+      +   '<path d="M115 78l16 10-16 10z" fill="#FFFFFF" opacity=".95"/>'
+      +   '<rect x="97" y="128" width="48" height="3" rx="1.5" fill="#FFFFFF" opacity=".35"/>'
+      +   '<rect x="97" y="128" width="26" height="3" rx="1.5" fill="#CDF75A"/>'
+      +   '<text x="97" y="122" font-family="JetBrains Mono" font-size="6" fill="#FFFFFF" opacity=".9">00:10</text>'
+      + '</g>'
+      + '<g transform="rotate(8 190 92)">'
+      +   '<rect x="166" y="46" width="52" height="34" rx="8" fill="#FFFFFF" stroke="#CBD6E6" stroke-width="1.4"/>'
+      +   '<text x="173" y="60" font-family="JetBrains Mono" font-size="6.5" fill="#7C8AA0">SUBS</text>'
+      +   '<rect x="173" y="64" width="38" height="4" rx="2" fill="#E3E9F2"/>'
+      +   '<rect x="173" y="71" width="26" height="4" rx="2" fill="#DFF6EE"/>'
+      + '</g>'
+      + '<g transform="rotate(8 190 140)">'
+      +   '<rect x="166" y="120" width="52" height="24" rx="7" fill="#CDF75A"/>'
+      +   '<text x="192" y="136" text-anchor="middle" font-family="JetBrains Mono" font-size="7" font-weight="700" fill="#21300B">10 MIN</text>'
+      + '</g>'
+      + '<g stroke="#2F5BFF" stroke-width="2" stroke-linecap="round" opacity=".55">'
+      +   '<path d="M30 150c6-6 10 6 16 0s10 6 16 0"/>'
+      + '</g>'
+      + '</svg>';
+  },
+  blog: function(){
+    return '<svg viewBox="0 0 240 180" aria-hidden="true">'
+      + shadowEllipse(118, 164, 54)
+      + '<g transform="rotate(-2 112 92)">'
+      +   '<rect x="34" y="26" width="140" height="126" rx="10" fill="#FFFFFF" stroke="#CBD6E6" stroke-width="1.5"/>'
+      +   '<path d="M34 36a10 10 0 0 1 10-10h120a10 10 0 0 1 10 10v8H34z" fill="#E9EEF7"/>'
+      +   '<circle cx="45" cy="35" r="2.2" fill="#C3CFE2"/><circle cx="53" cy="35" r="2.2" fill="#C3CFE2"/><circle cx="61" cy="35" r="2.2" fill="#C3CFE2"/>'
+      +   '<rect x="70" y="30" width="70" height="10" rx="5" fill="#FFFFFF"/>'
+      +   '<text x="76" y="37.4" font-family="JetBrains Mono" font-size="5.5" fill="#8B98AC">blog.naver.com</text>'
+      +   '<rect x="44" y="56" width="120" height="26" rx="5" fill="#F1F5FC"/>'
+      +   '<rect x="50" y="63" width="70" height="5" rx="2.5" fill="#0F1B2D"/>'
+      +   '<rect x="50" y="72" width="46" height="4" rx="2" fill="#CBD6E6"/>'
+      +   '<rect x="44" y="90" width="98" height="4" rx="2" fill="#E3E9F2"/>'
+      +   '<rect x="44" y="98" width="104" height="4" rx="2" fill="#E3E9F2"/>'
+      +   '<rect x="44" y="106" width="72" height="4" rx="2" fill="#E3E9F2"/>'
+      +   '<rect x="44" y="118" width="52" height="12" rx="6" fill="#E5ECFF"/>'
+      +   '<text x="70" y="126.6" text-anchor="middle" font-family="JetBrains Mono" font-size="5.5" fill="#2F5BFF">AI DRAFT</text>'
+      + '</g>'
+      + '<g transform="rotate(4 186 128)">'
+      +   '<rect x="156" y="106" width="62" height="46" rx="8" fill="#0F1B2D"/>'
+      +   '<path d="M164 142l10-13 8 8 10-16 12 21z" fill="#06B58A" opacity=".85"/>'
+      +   '<path d="M164 142l10-13 8 8 10-16 12 21" fill="none" stroke="#CDF75A" stroke-width="1.8" stroke-linejoin="round"/>'
+      +   '<text x="164" y="116" font-family="JetBrains Mono" font-size="5.5" fill="#CDF75A">VIEW ↑</text>'
+      + '</g>'
+      + '<g transform="rotate(-9 50 44)">'
+      +   '<rect x="30" y="32" width="44" height="22" rx="6" fill="#2F5BFF"/>'
+      +   '<text x="52" y="46.5" text-anchor="middle" font-family="JetBrains Mono" font-size="6.5" font-weight="700" fill="#FFFFFF">AI 글쓰기</text>'
+      + '</g>'
+      + '</svg>';
+  },
+  tracker: function(){
+    return '<svg viewBox="0 0 240 180" aria-hidden="true">'
+      + shadowEllipse(120, 166, 58)
+      + '<g transform="rotate(-2 110 90)">'
+      +   '<rect x="36" y="26" width="130" height="126" rx="11" fill="#FFFFFF" stroke="#CBD6E6" stroke-width="1.5"/>'
+      +   '<text x="48" y="46" font-family="JetBrains Mono" font-size="6.5" letter-spacing=".1em" fill="#7C8AA0">REVENUE · 12월</text>'
+      +   '<text x="48" y="66" font-family="JetBrains Mono" font-size="15" font-weight="700" fill="#0F1B2D">₩78,000</text>'
+      +   '<rect x="48" y="76" width="46" height="8" rx="4" fill="#DFF6EE"/>'
+      +   '<text x="52" y="82.4" font-family="JetBrains Mono" font-size="5.5" fill="#06B58A">+24%</text>'
+      +   '<g>'
+      +     '<rect x="48" y="122" width="12" height="18" rx="2.5" fill="#CBD6E6"/>'
+      +     '<rect x="65" y="112" width="12" height="28" rx="2.5" fill="#CBD6E6"/>'
+      +     '<rect x="82" y="118" width="12" height="22" rx="2.5" fill="#CBD6E6"/>'
+      +     '<rect x="99" y="100" width="12" height="40" rx="2.5" fill="#2F5BFF"/>'
+      +     '<rect x="116" y="108" width="12" height="32" rx="2.5" fill="#7C5CFF"/>'
+      +     '<rect x="133" y="94" width="12" height="46" rx="2.5" fill="#06B58A"/>'
+      +   '</g>'
+      +   '<line x1="44" y1="140" x2="158" y2="140" stroke="#E3E9F2"/>'
+      + '</g>'
+      + '<g transform="rotate(7 190 58)">'
+      +   '<rect x="164" y="40" width="56" height="38" rx="9" fill="#0F1B2D"/>'
+      +   '<text x="172" y="54" font-family="JetBrains Mono" font-size="5.5" fill="#7C8AA0">TIME</text>'
+      +   '<text x="172" y="68" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#CDF75A">9.3h</text>'
+      + '</g>'
+      + '<g transform="rotate(7 190 128)">'
+      +   '<rect x="162" y="102" width="58" height="48" rx="9" fill="#E5ECFF"/>'
+      +   '<text x="170" y="116" font-family="JetBrains Mono" font-size="5.5" fill="#2F5BFF">₩/HOUR</text>'
+      +   '<text x="170" y="130" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#0F1B2D">8,357</text>'
+      +   '<rect x="170" y="136" width="40" height="4" rx="2" fill="#B7C6E8"/>'
+      + '</g>'
+      + '</svg>';
+  },
+  image: function(){
+    return '<svg viewBox="0 0 240 180" aria-hidden="true">'
+      + '<defs>'
+      +   '<linearGradient id="ai1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD9C0"/><stop offset="1" stop-color="#8AB6FF"/></linearGradient>'
+      +   '<linearGradient id="ai2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D6F7E7"/><stop offset="1" stop-color="#63C6A3"/></linearGradient>'
+      +   '<linearGradient id="ai3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6E9FF"/><stop offset="1" stop-color="#7C8CFF"/></linearGradient>'
+      +   '<linearGradient id="ai4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF0C9"/><stop offset="1" stop-color="#F5A65B"/></linearGradient>'
+      + '</defs>'
+      + shadowEllipse(120, 166, 62)
+      + '<g transform="rotate(-4 116 90)">'
+      +   '<rect x="40" y="24" width="120" height="130" rx="11" fill="#FFFFFF" stroke="#CBD6E6" stroke-width="1.5"/>'
+      +   '<rect x="48" y="32" width="50" height="52" rx="6" fill="url(#ai1)"/>'
+      +   '<rect x="102" y="32" width="50" height="52" rx="6" fill="url(#ai3)"/>'
+      +   '<rect x="48" y="88" width="50" height="52" rx="6" fill="url(#ai2)"/>'
+      +   '<rect x="102" y="88" width="50" height="52" rx="6" fill="url(#ai4)"/>'
+      +   '<circle cx="66" cy="50" r="7" fill="#FFFFFF" opacity=".75"/>'
+      +   '<text x="48" y="150" font-family="JetBrains Mono" font-size="5.5" fill="#8B98AC">9:16 · 1:1 · 50 PROMPTS</text>'
+      + '</g>'
+      + '<g transform="rotate(10 192 44)">'
+      +   '<rect x="170" y="24" width="44" height="44" rx="12" fill="#2F5BFF"/>'
+      +   '<path d="M192 34l3.6 7 7 3.6-7 3.6-3.6 7-3.6-7-7-3.6 7-3.6z" fill="#FFFFFF"/>'
+      + '</g>'
+      + '<g transform="rotate(10 192 142)">'
+      +   '<rect x="166" y="124" width="52" height="26" rx="7" fill="#CDF75A"/>'
+      +   '<text x="192" y="141" text-anchor="middle" font-family="JetBrains Mono" font-size="7.5" font-weight="700" fill="#21300B">50 PICKS</text>'
+      + '</g>'
+      + '</svg>';
+  },
+  ebook: function(){
+    return '<svg viewBox="0 0 240 180" aria-hidden="true">'
+      + '<defs><linearGradient id="ae1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16284A"/><stop offset="1" stop-color="#2F5BFF"/></linearGradient></defs>'
+      + shadowEllipse(112, 166, 50)
+      + '<g transform="rotate(-6 100 92)">'
+      +   '<rect x="62" y="20" width="84" height="134" rx="7" fill="url(#ae1)"/>'
+      +   '<rect x="62" y="20" width="8" height="134" rx="4" fill="#0B1424"/>'
+      +   '<text x="78" y="44" font-family="JetBrains Mono" font-size="6" letter-spacing=".14em" fill="#CDF75A">7 DAY ROADMAP</text>'
+      +   '<text x="78" y="70" font-family="Do Hyeon" font-size="18" fill="#FFFFFF">AI</text>'
+      +   '<text x="78" y="90" font-family="Do Hyeon" font-size="18" fill="#FFFFFF">전자책</text>'
+      +   '<text x="78" y="106" font-family="JetBrains Mono" font-size="7" fill="#9FB3D6">출간 로드맵</text>'
+      +   '<rect x="78" y="118" width="52" height="3" rx="1.5" fill="#3B5480"/>'
+      +   '<rect x="78" y="126" width="34" height="3" rx="1.5" fill="#3B5480"/>'
+      +   '<circle cx="78" cy="144" r="4" fill="#CDF75A"/>'
+      + '</g>'
+      + '<g transform="rotate(8 186 34)">'
+      +   '<rect x="162" y="22" width="52" height="25" rx="7" fill="#FFFFFF" stroke="#CBD6E6" stroke-width="1.4"/>'
+      +   '<text x="188" y="38" text-anchor="middle" font-family="JetBrains Mono" font-size="8" font-weight="700" fill="#0F1B2D">PDF</text>'
+      + '</g>'
+      + '<g transform="rotate(-2 186 132)">'
+      +   '<rect x="158" y="112" width="58" height="42" rx="9" fill="#FFFFFF" stroke="#CBD6E6" stroke-width="1.4"/>'
+      +   '<g font-family="JetBrains Mono" font-size="6" fill="#7C8AA0">'
+      +     '<text x="166" y="126">D-1</text><text x="186" y="126">D-2</text><text x="206" y="126">D-3</text>'
+      +   '</g>'
+      +   '<rect x="165" y="131" width="10" height="10" rx="2.5" fill="#06B58A"/>'
+      +   '<rect x="185" y="131" width="10" height="10" rx="2.5" fill="#06B58A"/>'
+      +   '<rect x="205" y="131" width="10" height="10" rx="2.5" fill="#E3E9F2"/>'
+      +   '<text x="166" y="149" font-family="JetBrains Mono" font-size="5.5" fill="#8B98AC">DAY 1 / 7</text>'
+      + '</g>'
+      + '</svg>';
+  },
+  custom: function(){
+    return '<svg viewBox="0 0 240 180" aria-hidden="true">'
+      + shadowEllipse(120, 158, 46)
+      + '<g transform="rotate(-3 120 92)">'
+      +   '<rect x="70" y="30" width="100" height="118" rx="10" fill="#FFFFFF" stroke="#CBD6E6" stroke-width="1.6" stroke-dasharray="6 5"/>'
+      +   '<circle cx="120" cy="74" r="17" fill="none" stroke="#2F5BFF" stroke-width="2.4" stroke-dasharray="5 5"/>'
+      +   '<path d="M120 66v16M112 74h16" stroke="#2F5BFF" stroke-width="2.6" stroke-linecap="round"/>'
+      +   '<text x="120" y="112" text-anchor="middle" font-family="Do Hyeon" font-size="11" fill="#7C8AA0">체험 상품</text>'
+      +   '<rect x="96" y="120" width="48" height="5" rx="2.5" fill="#E3E9F2"/>'
+      + '</g>'
+      + '<g transform="rotate(8 188 44)">'
+      +   '<rect x="162" y="32" width="52" height="23" rx="7" fill="#06B58A"/>'
+      +   '<text x="188" y="47.5" text-anchor="middle" font-family="JetBrains Mono" font-size="6.5" font-weight="700" fill="#0A281F">MY KIT</text>'
+      + '</g>'
+      + '</svg>';
+  }
+};
+
+/* --------------------------------------------------------- sample files */
+function imageSampleSvg(){
+  var tiles = [
+    ['#FFD9C0','#8AB6FF','01 · dusk gradient'], ['#D6F7E7','#63C6A3','02 · mint forest'],
+    ['#E6E9FF','#7C8CFF','03 · blue glass'],   ['#FFF0C9','#F5A65B','04 · warm sand']
+  ];
+  var s = '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">'
+    + '<rect width="800" height="800" fill="#FFFFFF"/>'
+    + '<text x="48" y="62" font-family="sans-serif" font-size="22" font-weight="700" fill="#0F1B2D">AI IMAGE PROMPTS · SAMPLE</text>'
+    + '<text x="48" y="86" font-family="monospace" font-size="12" fill="#8B98AC">AI 부업 마켓 · 체험용 샘플 (실제 상품은 50개)</text>';
+  tiles.forEach(function(t, i){
+    var x = 48 + (i % 2) * 356, y = 118 + Math.floor(i / 2) * 330;
+    var gid = 'ig' + i;
+    s += '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="1" y2="1">'
+      + '<stop offset="0" stop-color="' + t[0] + '"/><stop offset="1" stop-color="' + t[1] + '"/></linearGradient></defs>'
+      + '<rect x="' + x + '" y="' + y + '" width="340" height="270" rx="16" fill="url(#' + gid + ')"/>'
+      + '<circle cx="' + (x + 78) + '" cy="' + (y + 66) + '" r="34" fill="#FFFFFF" opacity=".55"/>'
+      + '<path d="M' + x + ' ' + (y + 210) + 'c60-30 110 16 170-12s110-30 170 2v40a16 16 0 0 1-16 16H' + (x + 16) + 'a16 16 0 0 1-16-16z" fill="#0F1B2D" opacity=".14"/>'
+      + '<text x="' + (x + 18) + '" y="' + (y + 300) + '" font-family="monospace" font-size="11" fill="#5B6A82">' + t[2] + '</text>';
+  });
+  s += '<text x="48" y="778" font-family="sans-serif" font-size="11" fill="#8B98AC">이 파일은 체험용 샘플입니다. 실제 프롬프트와 비율 키워드는 상품 PDF에 있습니다.</text>'
+    + '</svg>';
+  return s;
+}
+var IMAGE_SAMPLE = imageSampleSvg();
+
+function genericSample(name, price){
+  return {
+    name:'AI부업마켓_체험상품_샘플.txt',
+    mime:'text/plain;charset=utf-8',
+    body:['AI 부업 마켓 · 체험용 샘플 파일','══════════════════════════════','상품: ' + name + (price ? ' (' + fmt(price) + '원)' : ''),'',
+      '이 파일은 미니앱 체험을 위해 그 자리에서 만든 예시 파일이에요.','실제 상품 파일은 피클에게 요청해서 올릴 수 있습니다.','',
+      '문의: AI 부업 마켓 (체험용)'].join('\n')
+  };
+}
+
+/* --------------------------------------------------------------- models */
+function customProducts(){
+  return LS.keys().filter(function(k){ return k.indexOf('product:') === 0; })
+    .map(function(k){ try { return JSON.parse(LS.get(k)); } catch(e){ return null; } })
+    .filter(function(p){ return p && p.id && p.name; })
+    .sort(function(a, b){ return (b.at || 0) - (a.at || 0); });
+}
+function allProducts(){ return customProducts().concat(BASE); }
+function productById(id){
+  var list = allProducts();
+  for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+  return null;
+}
+function tintOf(p){ return (TINT[p.cat] || 'cream'); }
+function artFor(p){ return p.custom ? ART.custom() : (ART[p.art] || ART.custom)(); }
+function filesOf(p){
+  if (p.files && p.files.length) return p.files;
+  return [
+    { n:(p.name || '체험 상품') + ' (샘플)', t:'TXT', ic:'TXT' },
+    { n:'사용 가이드', t:'PDF · 1쪽', ic:'PDF' }
+  ];
+}
+function sampleOf(p){
+  if (p && p.sample) {
+    var s = p.sample;
+    if (s.body === '__IMAGE_SAMPLE__') return { name:s.name, mime:s.mime, body:IMAGE_SAMPLE };
+    return s;
+  }
+  return genericSample(p ? p.name : 'AI 부업 마켓 샘플', p ? p.price : 0);
+}
+
+function cartItems(){
+  var out = [];
+  LS.keys().filter(function(k){ return k.indexOf('cart:') === 0; }).forEach(function(k){
+    var id = k.slice(5);
+    var q = parseInt(LS.get(k), 10);
+    var p = productById(id);
+    if (p && q > 0) out.push({p:p, qty:q});
+  });
+  return out;
+}
+function cartQty(id){
+  var v = parseInt(LS.get('cart:' + id), 10);
+  return isNaN(v) ? 0 : v;
+}
+function setCart(id, qty){
+  if (qty <= 0) LS.del('cart:' + id);
+  else LS.set('cart:' + id, qty);
+  renderCartBadge();
+}
+function cartTotal(items){
+  return items.reduce(function(s, i){ return s + i.p.price * i.qty; }, 0);
+}
+function orders(){
+  return LS.keys().filter(function(k){ return k.indexOf('order:') === 0; })
+    .map(function(k){ try { return JSON.parse(LS.get(k)); } catch(e){ return null; } })
+    .filter(function(o){ return o && o.items && o.items.length; })
+    .sort(function(a, b){ return (b.at || 0) - (a.at || 0); });
+}
+
+/* ------------------------------------------------------------- rendering */
+var state = { view:'store', cat:'전체' };
+var idxMap = {};
+
+function cardHTML(p){
+  var badge = p.custom ? '체험' : (p.badge || '');
+  var badgeCls = p.custom ? ' tagpill--demo' : (badge === 'BEST' ? ' tagpill--best' : (badge === 'NEW' ? ' tagpill--new' : ''));
+  var idx = p.custom ? 'MY' : (idxMap[p.id] || '');
+  return '<button class="pcard" data-act="open" data-id="' + p.id + '" aria-label="' + esc(p.name) + ' 자세히 보기">'
+    + '<span class="thumb t-' + tintOf(p) + '">' + artFor(p)
+    +   (badge ? '<span class="tagpill' + badgeCls + '">' + esc(badge) + '</span>' : '')
+    +   (idx ? '<span class="thumb-idx">' + esc(idx) + '</span>' : '')
+    + '</span>'
+    + '<span class="pbody">'
+    +   '<span class="pcat">' + esc(p.cat) + '</span>'
+    +   '<span class="pname">' + esc(p.name) + '</span>'
+    +   '<span class="prow"><span class="price"><b>' + fmt(p.price) + '</b>원</span><span class="rate">★ ' + esc(p.rate || '5.0') + '</span></span>'
+    + '</span>'
+    + '</button>';
+}
+
+function renderStore(){
+  var chips = $('#chips');
+  chips.innerHTML = CATS.map(function(c){
+    return '<button class="chip' + (c === state.cat ? ' on' : '') + '" data-act="cat" data-cat="' + esc(c) + '">' + esc(c) + '</button>';
+  }).join('');
+
+  var list = allProducts().filter(function(p){ return state.cat === '전체' || p.cat === state.cat; });
+  $('#product-count').textContent = list.length + '종';
+  $('#grid').innerHTML = list.map(cardHTML).join('');
+  if (!list.length){
+    $('#grid').innerHTML = '<p class="empty-note" style="grid-column:1/-1;padding:24px 0">이 카테고리에는 아직 상품이 없어요.</p>';
+  }
+  renderCartBadge();
+}
+
+function renderCartBadge(){
+  var n = cartItems().reduce(function(s, i){ return s + i.qty; }, 0);
+  var b = $('#cartBadge');
+  b.textContent = n;
+  if (n > 0) b.removeAttribute('hidden'); else b.setAttribute('hidden', '');
+}
+
+function renderSeller(){
+  var list = orders();
+  var revenue = list.reduce(function(s, o){ return s + (o.total || 0); }, 0);
+  var count = 0, kindSet = {};
+  var per = {};
+  list.forEach(function(o){
+    o.items.forEach(function(it){
+      count += it.qty;
+      kindSet[it.id] = 1;
+      if (!per[it.id]) per[it.id] = { name: it.name, qty: 0, amount: 0 };
+      per[it.id].qty += it.qty;
+      per[it.id].amount += it.qty * it.price;
+    });
+  });
+
+  $('#st-revenue').textContent = fmt(revenue);
+  $('#st-count').textContent = fmt(count);
+  $('#st-kinds').textContent = fmt(Object.keys(kindSet).length);
+  $('#st-avg').textContent = count ? fmt(Math.round(revenue / count)) + '원' : '0원';
+  $('#seller-hint').style.display = list.length ? 'none' : 'block';
+
+  var ids = Object.keys(per).sort(function(a, b){ return per[b].qty - per[a].qty; });
+  if (ids.length){
+    $('#sales-empty').style.display = 'none';
+    var max = per[ids[0]].qty || 1;
+    $('#sales-bars').innerHTML = ids.map(function(id){
+      var d = per[id];
+      return '<div class="bar-row">'
+        + '<div class="bar-top"><span class="bar-name">' + esc(d.name) + ' × ' + d.qty + '</span><span class="bar-amt">' + won(d.amount) + '</span></div>'
+        + '<div class="bar-track"><div class="bar-fill" style="width:' + Math.max(8, Math.round(d.qty / max * 100)) + '%"></div></div>'
+        + '</div>';
+    }).join('');
+  } else {
+    $('#sales-empty').style.display = 'block';
+    $('#sales-bars').innerHTML = '';
+  }
+
+  $('#order-count').textContent = list.length ? list.length + '건' : '';
+  if (!list.length){
+    $('#order-list').innerHTML = '<div class="empty-note">아직 주문이 없어요.</div>';
+  } else {
+    $('#order-list').innerHTML = list.slice(0, 6).map(function(o){
+      var items = o.items.map(function(it){
+        return '<div class="order-item"><span>' + esc(it.name) + ' × ' + it.qty + '</span>'
+          + '<button class="mini-btn" data-act="download" data-id="' + esc(it.id) + '" data-name="' + esc(it.name) + '">파일</button></div>';
+      }).join('');
+      return '<div class="order">'
+        + '<div class="order-top"><span class="order-id">' + esc(o.id) + '</span><span class="order-time">' + dateStr(o.at) + '</span></div>'
+        + items
+        + '<div class="order-total">합계 <b>' + won(o.total) + '</b></div>'
+        + '</div>';
+    }).join('');
+  }
+
+  var cs = customProducts();
+  $('#custom-list').innerHTML = cs.length ? cs.map(function(p){
+    return '<div class="custom-row"><div style="min-width:0">'
+      + '<b>' + esc(p.name) + '</b><span>' + esc(p.cat) + ' · ' + won(p.price) + '</span>'
+      + '</div><button class="mini-btn" data-act="del-product" data-id="' + esc(p.id) + '">삭제</button></div>';
+  }).join('') : '';
+}
+
+/* --------------------------------------------------------------- preview */
+function previewHTML(p){
+  var body = '';
+  if (p.preview === 'prompt'){
+    body = '<div class="pv-title">' + esc(p.name) + '</div>'
+      + '<div class="pv-sub">PROMPT INDEX · 4 / 100 미리보기</div>'
+      + [['글쓰기 001','"내 지역 주말 나들이 5곳을 골라 각 장소의 주차 팁과 사진 찍기 좋은 시간을 적어 줘."'],
+         ['영상 004','"30초 세로 영상 대본을 훅·본문·마무리 3장면으로 쓰고 장면마다 자막을 12자 이내로 붙여 줘."'],
+         ['판매 012','"이 상품 특징을 읽고 첫 문장은 고객 고민, 마지막은 얻는 변화로 끝나는 상세 문구를 써 줘."'],
+         ['자동화 031','"매주 월요일 아침에 돌릴 수 있게, 지난주 글 목록을 표로 정리하는 프롬프트를 만들어 줘."']]
+        .map(function(r){ return '<div class="pv-prompt"><b>' + esc(r[0]) + '</b><span>' + esc(r[1]) + '</span></div>'; }).join('');
+  } else if (p.preview === 'shorts'){
+    body = '<div class="pv-title">' + esc(p.name) + '</div>'
+      + '<div class="pv-sub">STORYBOARD · 0:00 → 0:30</div>'
+      + '<div class="pv-shots">'
+      +   '<div class="pv-shot"><i><u>01</u><b>3s · HOOK</b></i></div>'
+      +   '<div class="pv-shot s2 play"><i><u>02</u><b>19s · BODY</b></i></div>'
+      +   '<div class="pv-shot s3"><i><u>03</u><b>8s · CTA</b></i></div>'
+      + '</div>'
+      + '<div style="margin-top:10px">'
+      +   '<div class="pv-prompt"><b>자막</b><span>"월 30만원, AI로 버는 법 3가지" — 12자 이내, 하단 1/3</span></div>'
+      +   '<div class="pv-prompt"><b>나레이션</b><span>첫 3초에 숫자를 말하고, 3장면마다 도구 이름 하나씩</span></div>'
+      + '</div>';
+  } else if (p.preview === 'blog'){
+    body = '<div class="pv-title">' + esc(p.name) + '</div>'
+      + '<div class="pv-article">'
+      +   '<div class="pv-h1" style="margin-top:6px">AI로 블로그 글 3배 빨리 쓰는 방법 (30일 기록)</div>'
+      +   '<div class="pv-h2">01 · 주제를 하나로 좁히기</div>'
+      +   '<div class="pv-li"><i></i><span>3년은 쓸 수 있는 주제인지 먼저 확인</span></div>'
+      +   '<div class="pv-h2">02 · AI 초안을 내 말투로 고치기</div>'
+      +   '<div class="pv-li"><i></i><span>지어낸 숫자·장소는 내 경험으로 교체</span></div>'
+      +   '<div class="pv-li"><i></i><span>문장은 25자 이내, 문단마다 사진 1장</span></div>'
+      +   '<div class="pv-h2">03 · 잘 된 글 3개 다시 다듬기</div>'
+      +   '<div class="pv-li"><i></i><span>제목 공식 12개 중 하나로 바꿔 보기</span></div>'
+      + '</div>'
+      + '<div class="pv-kw"><span>#AI글쓰기</span><span>#블로그수익</span><span>#제목공식</span><span>#30일캘린더</span></div>';
+  } else if (p.preview === 'tracker'){
+    var rows = [['쇼츠 대행',2,50000,72],['블로그',3,9000,34],['프롬프트',1,1900,26]];
+    body = '<div class="pv-title">' + esc(p.name) + '</div>'
+      + '<div class="pv-sub">THIS WEEK · 9h 20m</div>'
+      + rows.map(function(r){
+          return '<div class="pv-track-row"><span>' + r[0] + '</span>'
+            + '<div class="pv-track-bar"><i style="width:' + r[3] + '%"></i></div>'
+            + '<b>' + fmt(r[2]) + '</b></div>';
+        }).join('')
+      + '<div class="pv-track-total"><span>이번 주 수익</span><b>60,900원</b></div>'
+      + '<div class="pv-track-total" style="color:#2F5BFF;padding-top:4px"><span>시간당 수익</span><b>6,525원</b></div>';
+  } else if (p.preview === 'image'){
+    body = '<div class="pv-title">' + esc(p.name) + '</div>'
+      + '<div class="pv-sub">PROMPT 01-06 / 50 · 9:16</div>'
+      + '<div class="pv-imgs">'
+      + ['pv-im1','pv-im2','pv-im3','pv-im4','pv-im5','pv-im6'].map(function(c){ return '<i class="' + c + '"></i>'; }).join('')
+      + '</div>'
+      + '<div class="pv-imcap">'
+      + '<span>dusk gradient</span><span>mint forest</span><span>blue glass</span>'
+      + '<span>warm sand</span><span>soft rose</span><span>sky wash</span>'
+      + '</div>';
+  } else if (p.preview === 'ebook'){
+    body = '<div class="pv-title">' + esc(p.name) + '</div>'
+      + '<div class="pv-sub">7 DAYS · 하루 1시간</div>'
+      + '<div class="pv-days">'
+      + [['DAY 1','팔릴 주제 고르기 — 내가 남보다 조금 더 아는 것'],
+         ['DAY 2','목차 7장 잡기 — 한 장에 한 가지만'],
+         ['DAY 3','AI로 초안 쓰기 — 장당 800자'],
+         ['DAY 4','내 경험으로 고치기 — 숫자·사진·실패담'],
+         ['DAY 5','표지·제목 만들기 — 3초에 이해되는 제목'],
+         ['DAY 6','PDF로 묶고 가격 정하기'],
+         ['DAY 7','업로드 + 첫 판매 문구 3개']]
+        .map(function(r){ return '<div class="pv-day"><b>' + r[0] + '</b><span>' + r[1] + '</span></div>'; }).join('')
+      + '</div>';
+  } else {
+    var files = filesOf(p);
+    body = '<div class="pv-title">' + esc(p.name) + '</div>'
+      + '<div class="pv-sub">MY PRODUCT · DEMO</div>'
+      + '<p class="pv-files-note">내가 추가한 체험 상품이에요.<br>구매자는 상세 화면에서 아래 파일 구성과 가격을 보게 됩니다.</p>'
+      + '<div style="margin-top:12px;display:flex;align-items:baseline;gap:6px">'
+      +   '<span style="font-family:\'JetBrains Mono\', monospace;font-size:18px;font-weight:700;color:#101A2B">' + fmt(p.price) + '</span>'
+      +   '<span style="font-size:10px;color:#6B7A91">원 · 즉시 다운로드</span>'
+      + '</div>'
+      + '<div class="pv-kw"><span>' + esc(p.cat) + '</span><span>DEMO PAYMENT</span><span>체험용</span></div>';
+  }
+  var files2 = filesOf(p);
+  return '<div class="sheet-head"><div class="grab"></div><div class="sheet-title-row">'
+    + '<h2>파일 미리보기</h2>'
+    + '<button class="icon-btn" data-act="close" aria-label="닫기">✕</button></div></div>'
+    + '<div class="sheet-body">'
+    + '<div class="preview-paper"><div class="pv-cap">PREVIEW · SAMPLE</div>' + body + '</div>'
+    + '<div class="filebox" style="margin-top:14px"><div class="filebox-head">이 상품에 들어 있는 파일</div>'
+    + files2.map(function(f){
+        return '<div class="filerow"><span class="ficon">' + esc(f.ic) + '</span><span class="fname">' + esc(f.n) + '</span><span class="ftype">' + esc(f.t) + '</span></div>';
+      }).join('')
+    + '</div>'
+    + '<p class="fine">미리보기는 실제 파일을 간단히 그린 예시예요.</p>'
+    + '<button class="btn btn--ghost btn--block" data-act="open" data-id="' + p.id + '" style="margin-top:4px">상품으로 돌아가기</button>'
+    + '</div>';
+}
+
+/* ------------------------------------------------------------ sheet html */
+function detailHTML(p){
+  var q = cartQty(p.id);
+  var files = filesOf(p);
+  return '<div class="sheet-head"><div class="grab"></div><div class="sheet-title-row">'
+    + '<h2>PRODUCT DETAIL</h2><button class="icon-btn" data-act="close" aria-label="닫기">✕</button></div></div>'
+    + '<div class="sheet-body">'
+    + '<div class="detail-art t-' + tintOf(p) + '">' + artFor(p) + '</div>'
+    + '<div class="detail-meta">'
+    +   '<span class="pcat">' + esc(p.cat) + ' · ★ ' + esc(p.rate || '5.0') + '</span>'
+    +   '<h3>' + esc(p.name) + '</h3>'
+    +   '<div class="detail-price"><b>' + fmt(p.price) + '</b>원 · 즉시 다운로드</div>'
+    +   '<p class="tagline">' + esc(p.tagline || '내가 직접 추가한 체험 상품이에요.') + '</p>'
+    + '</div>'
+    + '<p class="desc">' + esc(p.desc || '마켓에서 바로 팔아 볼 수 있는지 확인하려고 만든 체험 상품입니다.') + '</p>'
+    + '<ul class="bullets">' + (p.bullets || ['체험용 상품', '데모 결제로 구매 가능', '샘플 파일 내려받기']).map(function(b){ return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>'
+    + '<div class="filebox"><div class="filebox-head">구성 · ' + files.length + '개 파일</div>'
+    + files.map(function(f){
+        return '<div class="filerow"><span class="ficon">' + esc(f.ic) + '</span><span class="fname">' + esc(f.n) + '</span><span class="ftype">' + esc(f.t) + '</span></div>';
+      }).join('')
+    + '</div>'
+    + '<button class="btn btn--ghost btn--block preview-btn" data-act="preview" data-id="' + p.id + '">포함 파일 미리보기</button>'
+    + '<div class="action-row">'
+    +   '<button class="btn btn--ghost" data-act="add" data-id="' + p.id + '">장바구니 담기</button>'
+    +   '<button class="btn btn--primary" data-act="buy" data-id="' + p.id + '">바로 구매</button>'
+    + '</div>'
+    + (q ? '<p class="cart-state">CART · ' + q + '개 담겨 있어요</p>' : '')
+    + '<p class="fine">디지털 상품이라 배송이 없어요. 결제는 체험용(데모)입니다.</p>'
+    + '</div>';
+}
+
+function cartHTML(){
+  var items = cartItems();
+  if (!items.length){
+    return '<div class="sheet-head"><div class="grab"></div><div class="sheet-title-row">'
+      + '<h2>CART</h2><button class="icon-btn" data-act="close" aria-label="닫기">✕</button></div></div>'
+      + '<div class="sheet-body"><div class="empty">'
+      + '<svg viewBox="0 0 120 100" aria-hidden="true">'
+      + '<path d="M22 30h76l-6 54a8 8 0 0 1-8 7H36a8 8 0 0 1-8-7z" fill="none" stroke="#CBD6E6" stroke-width="2.4" stroke-linejoin="round"/>'
+      + '<path d="M44 34a16 16 0 0 1 32 0" fill="none" stroke="#CBD6E6" stroke-width="2.4" stroke-linecap="round"/>'
+      + '<circle cx="60" cy="66" r="10" fill="#E5ECFF"/><path d="M60 61v10M55 66h10" stroke="#2F5BFF" stroke-width="2.4" stroke-linecap="round"/>'
+      + '</svg>'
+      + '<h3>장바구니가 비어 있어요</h3>'
+      + '<p>마음에 드는 AI 부업 상품을 담아 보세요.<br>데모 결제로 바로 체험할 수 있어요.</p>'
+      + '<button class="btn btn--ink btn--block" data-act="close">상품 구경하기</button>'
+      + '</div></div>';
+  }
+  var total = cartTotal(items);
+  var rows = items.map(function(i){
+    return '<div class="cart-row">'
+      + '<div class="mini-thumb t-' + tintOf(i.p) + '">' + artFor(i.p) + '</div>'
+      + '<div class="cart-info">'
+      +   '<div class="cart-name">' + esc(i.p.name) + '</div>'
+      +   '<div class="cart-price">' + won(i.p.price) + ' × ' + i.qty + ' = ' + won(i.p.price * i.qty) + '</div>'
+      +   '<div class="cart-bottom">'
+      +     '<div class="stepper">'
+      +       '<button data-act="qty" data-id="' + i.p.id + '" data-d="-1" aria-label="수량 줄이기">−</button>'
+      +       '<span>' + i.qty + '</span>'
+      +       '<button data-act="qty" data-id="' + i.p.id + '" data-d="1" aria-label="수량 늘리기">+</button>'
+      +     '</div>'
+      +     '<button class="del-btn" data-act="remove" data-id="' + i.p.id + '">삭제</button>'
+      +   '</div>'
+      + '</div></div>';
+  }).join('');
+  var n = items.reduce(function(s, i){ return s + i.qty; }, 0);
+  return '<div class="sheet-head"><div class="grab"></div><div class="sheet-title-row">'
+    + '<h2>CART</h2><button class="icon-btn" data-act="close" aria-label="닫기">✕</button></div></div>'
+    + '<div class="sheet-body">' + rows
+    + '<div class="cart-total"><span>합계 · ' + n + '건</span><b>' + won(total) + '</b></div>'
+    + '<button class="btn btn--primary btn--block" data-act="checkout" style="margin-top:10px">데모 결제 체험하기</button>'
+    + '<p class="fine">체험용 결제예요. 실제 돈은 나가지 않아요.</p>'
+    + '</div>';
+}
+
+function checkoutHTML(){
+  var items = cartItems();
+  if (!items.length){ toast('장바구니가 비어 있어요'); return null; }
+  var total = cartTotal(items);
+  var rows = items.map(function(i){
+    return '<div class="sum-row"><span>' + esc(i.p.name) + ' × ' + i.qty + '</span><b>' + won(i.p.price * i.qty) + '</b></div>';
+  }).join('');
+  return '<div class="sheet-head"><div class="grab"></div><div class="sheet-title-row">'
+    + '<h2>DEMO CHECKOUT</h2><button class="icon-btn" data-act="close" aria-label="닫기">✕</button></div></div>'
+    + '<div class="sheet-body">'
+    + '<div class="notice"><i>!</i><span><b>체험용 결제예요.</b> 실제 돈이 나가지 않고, 카드 정보도 받지 않습니다. 결제를 누르면 구매 내역에 저장되고 샘플 파일을 내려받을 수 있어요.</span></div>'
+    + '<div class="mockcard">'
+    +   '<div class="mc-top"><span>NEXT AI · DEMO CARD</span><span>01/99</span></div>'
+    +   '<div class="mc-num">0000 0000 0000 0000</div>'
+    +   '<div class="mc-bottom"><span>체험용 카드</span><span>SONG JIMIN</span></div>'
+    + '</div>'
+    + '<div class="summary">' + rows
+    +   '<div class="sum-row sum-row--total"><span>결제 금액</span><b>' + won(total) + '</b></div>'
+    + '</div>'
+    + '<button class="btn btn--primary btn--block" data-act="pay" style="margin-top:16px">결제 완료하기 (데모)</button>'
+    + '<p class="fine">실제 결제창은 열리지 않아요. 언제든 마음 편히 눌러 보세요.</p>'
+    + '</div>';
+}
+
+function completeHTML(order){
+  var rows = order.items.map(function(it){
+    var p = productById(it.id);
+    var s = sampleOf(p);
+    return '<div class="dl-row"><span class="fname">' + esc(s.name) + '</span>'
+      + '<button class="btn btn--small" data-act="download" data-id="' + esc(it.id) + '" data-name="' + esc(it.name) + '">내려받기</button></div>';
+  }).join('');
+  var sums = order.items.map(function(it){
+    return '<div class="orderbox-row"><span>' + esc(it.name) + ' × ' + it.qty + '</span><b>' + won(it.price * it.qty) + '</b></div>';
+  }).join('');
+  return '<div class="sheet-head"><div class="grab"></div><div class="sheet-title-row">'
+    + '<h2>ORDER COMPLETE</h2><button class="icon-btn" data-act="close" aria-label="닫기">✕</button></div></div>'
+    + '<div class="sheet-body"><div class="complete">'
+    + '<div class="stamp">결제 완료</div>'
+    + '<p class="complete-lead">체험 결제가 끝났어요.<br>샘플 파일을 바로 내려받을 수 있습니다.</p>'
+    + '<div class="orderbox">'
+    +   '<div class="orderbox-top"><span>주문번호</span><b>' + esc(order.id) + '</b></div>'
+    +   sums
+    +   '<div class="orderbox-total"><span>합계</span><b>' + won(order.total) + '</b></div>'
+    + '</div>'
+    + '<div class="downloads"><div class="dl-head">DOWNLOADS</div>' + rows + '</div>'
+    + '<button class="btn btn--ghost btn--block" data-act="view" data-view="seller" style="margin-top:14px">내 마켓에서 매출 보기</button>'
+    + '<button class="btn btn--ink btn--block" data-act="close">마켓 계속 보기</button>'
+    + '<p class="fine">실제 결제는 일어나지 않았어요.<br>이 주문은 내 마켓의 체험 매출로 쌓입니다.</p>'
+    + '</div></div>';
+}
+
+/* --------------------------------------------------------------- sheet */
+var sheetWrap = null, sheetEl = null, lastFocus = null;
+
+function openSheet(html, keepScroll){
+  if (!html) return;
+  if (!sheetWrap){ sheetWrap = $('#sheetWrap'); sheetEl = $('#sheet'); }
+  lastFocus = document.activeElement;
+  var prevTop = keepScroll ? sheetEl.scrollTop : 0;
+  sheetEl.innerHTML = html;
+  sheetEl.scrollTop = prevTop;
+  sheetWrap.classList.remove('scrolled');
+  sheetWrap.classList.add('open');
+  sheetWrap.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('locked');
+  var closeBtn = sheetEl.querySelector('.icon-btn');
+  if (closeBtn) setTimeout(function(){ try { closeBtn.focus({ preventScroll:true }); } catch(e){} }, 320);
+}
+function closeSheet(){
+  if (!sheetWrap) return;
+  sheetWrap.classList.remove('open');
+  sheetWrap.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('locked');
+  if (lastFocus && lastFocus.focus){ try { lastFocus.focus({ preventScroll:true }); } catch(e){} }
+}
+function sheetIsOpen(){ return !!(sheetWrap && sheetWrap.classList.contains('open')); }
+
+/* --------------------------------------------------------------- actions */
+var toastTimer = null;
+function toast(msg){
+  var t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 1900);
+}
+
+function setView(v){
+  state.view = v;
+  $('#view-store').hidden = (v !== 'store');
+  $('#view-seller').hidden = (v !== 'seller');
+  var tabs = document.querySelectorAll('.seg button');
+  for (var i = 0; i < tabs.length; i++){
+    var on = tabs[i].getAttribute('data-view') === v;
+    tabs[i].classList.toggle('on', on);
+    tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+  }
+  if (v === 'seller') renderSeller();
+  window.scrollTo({ top: 0, behavior: 'auto' });
+}
+
+function addToCart(id, n){
+  var p = productById(id);
+  if (!p) return;
+  setCart(id, cartQty(id) + n);
+}
+
+function downloadSample(id, name){
+  var p = productById(id);
+  var s = sampleOf(p || { name: name, price: 0 });
+  var blob = new Blob([s.body], { type: s.mime });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = s.name;
+  a.rel = 'noopener';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 20000);
+  toast(s.name + ' 내려받는 중');
+}
+
+function addCustomProduct(){
+  var nameEl = $('#np-name'), priceEl = $('#np-price'), catEl = $('#np-cat'), errEl = $('#np-err');
+  var name = (nameEl.value || '').trim();
+  var price = parseInt(String(priceEl.value || '').replace(/[^0-9]/g, ''), 10);
+  var cat = catEl.value;
+  if (!name){ errEl.textContent = '상품 이름을 적어 주세요.'; nameEl.focus(); return; }
+  if (!price || price < 100 || price > 100000){ errEl.textContent = '가격은 100원 ~ 100,000원 사이로 적어 주세요.'; priceEl.focus(); return; }
+  errEl.textContent = '';
+  var p = { id:'c' + Date.now().toString(36), name:name.slice(0, 40), price:price, cat:cat, at:Date.now(), custom:true };
+  LS.set('product:' + p.id, JSON.stringify(p));
+  nameEl.value = ''; priceEl.value = '';
+  renderSeller(); renderStore();
+  toast('체험 상품을 마켓에 올렸어요');
+}
+
+function deleteCustomProduct(id){
+  LS.del('product:' + id);
+  LS.del('cart:' + id);
+  renderSeller(); renderStore();
+  toast('체험 상품을 내렸어요');
+}
+
+function completePayment(){
+  var items = cartItems();
+  if (!items.length){ toast('장바구니가 비어 있어요'); return; }
+  var total = cartTotal(items);
+  var order = {
+    id:'AI-' + String(Date.now()).slice(-6),
+    at:Date.now(),
+    total:total,
+    items:items.map(function(i){ return { id:i.p.id, name:i.p.name, price:i.p.price, qty:i.qty }; })
+  };
+  LS.set('order:' + order.id, JSON.stringify(order));
+  items.forEach(function(i){ LS.del('cart:' + i.p.id); });
+  renderCartBadge();
+  renderSeller();
+  openSheet(completeHTML(order));
+}
+
+/* ------------------------------------------------------------- simulator */
+function updateSim(){
+  var v = $('#sim-visitors'), r = $('#sim-rate'), p = $('#sim-price');
+  if (!v || !r || !p) return;
+  var visitors = Number(v.value), rate = Number(r.value), price = Number(p.value);
+  $('#v-visitors').textContent = fmt(visitors);
+  $('#v-rate').textContent = (rate % 1 === 0 ? String(rate) : rate.toFixed(1));
+  $('#v-price').textContent = fmt(price);
+
+  var perDay = visitors * (rate / 100);
+  var monthlyOrders = Math.floor(perDay * 30);
+  var monthly = Math.round(perDay * price * 30);
+  $('#sim-month').textContent = fmt(monthly);
+  $('#sim-day').textContent = fmt(Math.round(perDay * price));
+  $('#sim-orders').textContent = fmt(monthlyOrders);
+
+  var next = visitors * ((rate + 1) / 100) * price * 30;
+  var diff = Math.round(next - monthly);
+  if (rate >= 10){
+    $('#sim-insight').textContent = '전환율 10%는 아주 좋은 편이에요. 이 정도면 상품을 하나 더 늘리는 쪽이 효과가 커요.';
+  } else {
+    $('#sim-insight').textContent = '전환율을 1%p만 올려도 월 ' + won(diff) + ' 더 벌 수 있어요. 방문자 수를 2배로 늘리는 것보다 빠를 때가 많아요.';
+  }
+}
+
+function saveSim(){
+  LS.set('sim:visitors', $('#sim-visitors').value);
+  LS.set('sim:rate', $('#sim-rate').value);
+  LS.set('sim:price', $('#sim-price').value);
+}
+
+function loadSim(){
+  var v = LS.get('sim:visitors'), r = LS.get('sim:rate'), p = LS.get('sim:price');
+  var pEl = $('#sim-price');
+  if (v !== null && $('#sim-visitors')) $('#sim-visitors').value = v;
+  if (r !== null && $('#sim-rate')) $('#sim-rate').value = r;
+  if (p !== null && pEl){
+    // 저장된 값은 지우지 않고, 새 가격대 범위를 벗어날 때만 화면에서 보정해요.
+    var n = Number(p), lo = Number(pEl.min), hi = Number(pEl.max);
+    if (!isFinite(n) || n < lo) pEl.value = String(lo);
+    else if (n > hi) pEl.value = String(hi);
+    else pEl.value = p;
+  }
+  updateSim();
+}
+
+/* ---------------------------------------------------------------- events */
+document.addEventListener('click', function(e){
+  if (e.target.classList && e.target.classList.contains('scrim')){ closeSheet(); return; }
+  var el = e.target.closest ? e.target.closest('[data-act]') : null;
+  if (!el) return;
+  var act = el.getAttribute('data-act');
+  var id = el.getAttribute('data-id');
+
+  if (act === 'view'){
+    closeSheet();
+    setView(el.getAttribute('data-view'));
+    return;
+  }
+  if (act === 'cat'){
+    state.cat = el.getAttribute('data-cat');
+    renderStore();
+    return;
+  }
+  if (act === 'open'){ var p = productById(id); if (p) openSheet(detailHTML(p)); return; }
+  if (act === 'preview'){ var pp = productById(id); if (pp) openSheet(previewHTML(pp)); return; }
+  if (act === 'add'){
+    addToCart(id, 1);
+    toast('장바구니에 담았어요');
+    var pd = productById(id);
+    if (pd && sheetIsOpen() && document.querySelector('.detail-art')) openSheet(detailHTML(pd), true);
+    return;
+  }
+  if (act === 'buy'){
+    addToCart(id, 1);
+    var html = checkoutHTML();
+    if (html) openSheet(html);
+    return;
+  }
+  if (act === 'cart'){ openSheet(cartHTML()); return; }
+  if (act === 'checkout'){ openSheet(checkoutHTML()); return; }
+  if (act === 'pay'){ completePayment(); return; }
+  if (act === 'close'){ closeSheet(); return; }
+  if (act === 'qty'){
+    var d = parseInt(el.getAttribute('data-d'), 10);
+    setCart(id, Math.max(0, cartQty(id) + d));
+    openSheet(cartHTML(), true);
+    return;
+  }
+  if (act === 'remove'){
+    setCart(id, 0);
+    openSheet(cartHTML(), true);
+    return;
+  }
+  if (act === 'download'){ downloadSample(id, el.getAttribute('data-name')); return; }
+  if (act === 'add-product'){ addCustomProduct(); return; }
+  if (act === 'del-product'){ deleteCustomProduct(id); return; }
+});
+
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape' && sheetIsOpen()) closeSheet();
+});
+
+document.addEventListener('input', function(e){
+  if (e.target && (e.target.id === 'sim-visitors' || e.target.id === 'sim-rate' || e.target.id === 'sim-price')) updateSim();
+});
+document.addEventListener('change', function(e){
+  if (e.target && (e.target.id === 'sim-visitors' || e.target.id === 'sim-rate' || e.target.id === 'sim-price')) saveSim();
+});
+
+if (document.addEventListener){
+  document.addEventListener('scroll', function(){
+    if (!sheetWrap || !sheetEl) return;
+    sheetWrap.classList.toggle('scrolled', sheetEl.scrollTop > 4);
+  }, true);
+}
+
+/* ------------------------------------------------------------------ init */
+BASE.forEach(function(p, i){ idxMap[p.id] = '0' + (i + 1); });
+renderStore();
+renderSeller();
+loadSim();
+})();
+</script>
+</body>
+</html>
