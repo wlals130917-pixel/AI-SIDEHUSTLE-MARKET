@@ -161,6 +161,23 @@ a{color:inherit;text-decoration:none}
 .hero-stats span b{color:var(--ink);font-weight:700}
 .hero-art{display:none}
 
+/* ---------- free sample banner ---------- */
+.free{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin:16px 0 2px;padding:14px 15px;border-radius:16px;border:1px solid #CBE873;
+  background:linear-gradient(135deg,#F5FCE3 0%,#EAF4FF 100%);box-shadow:var(--shadow);
+  text-decoration:none;color:inherit}
+.free-body{min-width:0}
+.free-badge{display:inline-block;font-family:var(--mono);font-size:8.5px;letter-spacing:.13em;
+  background:var(--lime);color:var(--lime-ink);padding:3px 7px;border-radius:6px;font-weight:700}
+.free-title{display:block;font-family:var(--dis);font-size:16px;margin-top:7px;color:var(--ink);letter-spacing:-.01em}
+.free-sub{display:block;margin-top:4px;font-size:11.5px;color:var(--ink-soft);line-height:1.5}
+.free-cta{flex:0 0 auto;font-size:11.5px;font-weight:700;background:var(--ink);color:var(--paper);
+  padding:9px 12px;border-radius:10px;white-space:nowrap}
+@media (prefers-color-scheme:dark){
+  .free{border-color:#3A4B18;background:linear-gradient(135deg,#16210C 0%,#101A2C 100%)}
+  .free-cta{background:var(--lime);color:var(--lime-ink)}
+}
+
 /* ---------- section head ---------- */
 .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:22px 0 10px}
 .sec-title{font-family:var(--dis);font-size:17px;font-weight:400}
@@ -729,7 +746,7 @@ input[type=range]::-moz-range-thumb{
           <span>상품 <b>14</b>종</span>
           <span><b>900</b>원부터</span>
           <span>즉시 다운로드</span>
-          <span>노션·PDF·프롬프트</span>
+          <span><b>0</b>원 무료 맛보기</span>
         </div>
         <svg class="hero-art" viewBox="0 0 240 200" aria-hidden="true">
           <defs>
@@ -762,13 +779,22 @@ input[type=range]::-moz-range-thumb{
         </svg>
       </div>
 
+      <a class="free" href="https://www.latpeed.com/products/arcJm" target="_blank" rel="noopener noreferrer">
+        <span class="free-body">
+          <span class="free-badge">FREE · 0원</span>
+          <span class="free-title">먼저 무료 맛보기부터 받아가세요</span>
+          <span class="free-sub">프롬프트 3종 + 활용 가이드 PDF 8쪽 — 결제 없이 바로 받아요</span>
+        </span>
+        <span class="free-cta">무료로 받기 →</span>
+      </a>
+
       <div class="sec-head">
         <h2 class="sec-title">전체 상품<small>SIDE HUSTLE KITS</small></h2>
         <span class="sec-sub" id="product-count">14종</span>
       </div>
       <div class="chips" id="chips"></div>
       <div class="grid" id="grid"></div>
-      <p class="store-foot"><b id="live-foot">14종 모두 래피드에서 실제 판매 중</b><br>
+      <p class="store-foot"><b id="live-foot">14종 모두 래피드에서 실제 판매 중 · 무료 맛보기 0원 배포</b><br>
         카드를 눌러 구성과 가격을 보고, 「래피드에서 구매하기」로 실제 결제할 수 있어요.<br>
         <a class="foot-link" href="https://www.latpeed.com/spaces/0" target="_blank" rel="noopener noreferrer">래피드 스토어 전체 보기 ↗</a><br>
         장바구니·데모 결제는 화면 체험용이라 실제 돈이 오가지 않아요.</p>
